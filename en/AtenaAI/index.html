@@ -1,0 +1,1050 @@
+<!doctype html>
+ <html lang="en-US" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <!-- Favicon padrão .ico -->
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <title>AtenaAI — Academic AI for responsible learning</title>
+  <meta name="description" content="AtenaAI is an educational platform with Artificial Intelligence designed to support student learning in an ethical, transparent and responsible way.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AtenaAI">
+  <meta property="og:url" content="https://savioemmanuel.com.br/en/AtenaAI/">
+  <meta property="og:image" content="https://savioemmanuel.com.br/assets/icons/atenaai-logo.png">
+  <meta property="og:title" content="AtenaAI — Academic AI for responsible learning">
+  <meta property="og:description" content="AtenaAI is an educational platform with Artificial Intelligence designed to support student learning in an ethical, transparent and responsible way.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://savioemmanuel.com.br/assets/icons/atenaai-logo.png">
+  <meta name="twitter:title" content="AtenaAI — Academic AI for responsible learning">
+  <meta name="twitter:description" content="AtenaAI is an educational platform with Artificial Intelligence designed to support student learning in an ethical, transparent and responsible way.">
+  <link rel="canonical" href="https://savioemmanuel.com.br/en/AtenaAI/">
+  <link rel="alternate" hreflang="pt-BR" href="https://savioemmanuel.com.br/AtenaAI/">
+  <link rel="alternate" hreflang="en" href="https://savioemmanuel.com.br/en/AtenaAI/">
+  <link rel="alternate" hreflang="x-default" href="https://savioemmanuel.com.br/AtenaAI/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a8a 0%, #6366f1 50%, #7c3aed 100%);
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+    }
+    
+    .tech-badge {
+      transition: all 0.3s ease;
+    }
+    
+    .tech-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(124, 58, 237, 0.4);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    /* Alternância de modo: mostra apenas a section do modo atual */
+    body[data-mode="student"] section[data-view="institution"] {
+      display: none !important;
+    }
+    body[data-mode="institution"] section[data-view="student"] {
+      display: none !important;
+    }
+    /* Exemplo de cores diferentes para cada modo */
+    body[data-mode="student"] {
+      --main-bg: #10b981;
+      --main-surface: #1e293b;
+      --main-text: #f1f5f9;
+    }
+    body[data-mode="institution"] {
+      --main-bg: #6366f1;
+      --main-surface: #7c3aed;
+      --main-text: #fff;
+    }
+    /* Aplicação das cores (exemplo, pode ser expandido no JS) */
+    .mode-bg {
+      background: var(--main-bg) !important;
+    }
+    .mode-surface {
+      background: var(--main-surface) !important;
+    }
+    .mode-text {
+      color: var(--main-text) !important;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+
+  <script type="module" src="../../src/js/atenaai-translate.js"></script>
+  <script type="module" src="../../src/js/atenaai-i18n.js"></script>
+ </head>
+ <body class="h-full w-full overflow-auto" data-mode="student" data-page="atenaai">
+  <div class="w-full min-h-full mode-bg">
+    <!-- Seta de retorno para Portfólio no topo -->
+    <div class="w-full flex justify-start items-center px-8 pt-6 pb-2">
+      <a href="/../" title="Voltar para Portfólio" class="flex items-center group rounded-full p-2 hover:bg-emerald-100 transition-colors">
+        <svg class="w-8 h-8 text-emerald-600 group-hover:text-emerald-800 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        <span class="ml-2 text-emerald-800 font-medium hidden sm:inline" data-i18n="back.portfolio">Voltar para Portfólio</span>
+      </a>
+        <!-- Botão de visualização com bolinhas -->
+        <button id="mode-visual-toggle" type="button" class="ml-6 flex items-center px-3 py-2 rounded-full bg-white border border-gray-300" style="height:40px;">
+          <span id="dot-student" style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;background:#d1d5db;"></span>
+          <span id="dot-institution" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d1d5db;"></span>
+        </button>
+        <!-- Botão de alternância de modo -->
+        <button id="mode-toggle" type="button" class="ml-3 px-5 py-2 rounded-full font-semibold text-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-all duration-300">
+          <span id="mode-toggle-label" data-i18n="mode.student">Estudante</span>
+        </button>
+        <!-- language selection removed: rely on browser/user preference -->
+        <style>
+          #mode-toggle {
+            background: #10b981;
+            color: #fff;
+          }
+          #mode-toggle:hover {
+            background: #059669;
+          }
+        </style>
+    </div>
+   <section class="min-h-screen flex items-center justify-center px-6 pt-32">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center animate-fade-in">
+      <!-- Lado Esquerdo - Apresentação -->
+      <div class="text-center lg:text-left">
+        <div class="mb-6 flex flex-col items-center lg:items-start">
+          <div class="mb-4 flex items-center gap-2">
+            <img src="/../assets/icons/atenaai-logo.png" alt="Logo AtenaAI" class="w-36 h-36 object-contain" />
+            <span data-i18n="logo.atenaai" style="display:none;">Logo AtenaAI</span>
+            <span data-i18n="hero.institution.title" style="display:none;">AtenaAI para Professores e Instituições</span>
+            <span data-i18n="hero.institution.subtitle" style="display:none;">Uso da Inteligência Artificial com excelência no aprendizado. Transparência, controle pedagógico, feedbacks e métricas reais para integrar a IA à educação, otimizando — e não comprometendo — a formação do aluno.</span>
+          </div>
+        </div>
+
+      <h1 id="hero-title" class="text-5xl md:text-6xl font-bold mb-6 text-emerald-900" data-i18n="hero.title">AtenaAI — IA Acadêmica que apoia o aprendizado de forma responsável</h1>
+      <p id="hero-subtitle" class="text-xl mb-8 text-emerald-800" data-i18n="hero.subtitle">Uma plataforma educacional com Inteligência Artificial projetada para auxiliar estudantes no processo de aprendizagem — sem substituir o raciocínio ou o papel do professor.</p>
+
+        <div class="flex gap-4 flex-wrap justify-center lg:justify-start">
+          <a id="cta-primary" href="https://atenaai.savioemmanuel.com.br" target="_blank" rel="noopener noreferrer" class="px-8 py-3 rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 bg-emerald-600 text-white hover:bg-emerald-700"><span data-i18n="hero.cta_primary">Ver App</span></a>
+          <a id="cta-secondary" href="#contato" class="px-8 py-3 bg-white rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 text-emerald-700 border-2 border-emerald-400 hover:bg-emerald-50"><span data-i18n="hero.cta_secondary">Entre em contato</span></a>
+                  <a id="cta-secondary-institution" href="#contato" class="px-8 py-3 bg-white rounded-lg font-semibold text-lg transition-all duration-300 hover:scale-105 text-emerald-700 border-2 border-emerald-400 hover:bg-emerald-50" style="display:none;"><span data-i18n="cta.institution.button">Entre em contato</span></a>
+        </div>
+      </div>
+      <!-- Lado Direito - Print da Tela Inicial -->
+      <div class="hidden md:block">
+        <div>
+            <a href="https://atenaai.savioemmanuel.com.br" target="_blank" rel="noopener noreferrer">
+            <img src="/../assets/images/atenaai/telaincial.png" loading="lazy" decoding="async" alt="Print da tela inicial AtenaAI" class="object-contain w-full max-h-[400px] hover:scale-105 transition-transform duration-200 cursor-pointer" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+
+// Alterna o texto do botão de modo conforme o modo atual
+function updateModeToggleLabel(mode) {
+  const label = document.getElementById('mode-toggle-label');
+  if (!label) return;
+  if (mode === 'student') {
+    label.setAttribute('data-i18n', 'mode.student');
+  } else {
+    label.setAttribute('data-i18n', 'mode.institution');
+  }
+  // Detecta idioma do usuário (usa `getUserLang()` quando disponível)
+  const lang = window.getUserLang ? window.getUserLang() : (navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en');
+  const dict = (window.i18n && (window.i18n[lang] || window.i18n['pt'] || window.i18n['en'])) || {};
+  const key = label.getAttribute('data-i18n');
+  if (dict[key]) {
+    label.textContent = dict[key];
+  }
+
+  // Corrige todos os botões 'Entre em contato' do hero
+  document.querySelectorAll('[data-i18n="hero.cta_secondary"], [data-i18n="cta.institution.button"], [data-i18n="cta.students.button"]').forEach(btn => {
+    const btnKey = btn.getAttribute('data-i18n');
+    btn.textContent = dict[btnKey] || btn.textContent;
+  });
+}
+
+// Hook na função setMode para atualizar o botão
+const origSetMode = window.setMode;
+window.setMode = function(mode, save) {
+  if (typeof origSetMode === 'function') origSetMode(mode, save);
+  updateFeaturesBlock(mode);
+  updateModeToggleLabel(mode);
+  if (window.translatePage) window.translatePage();
+};
+</script>
+   <section class="w-full py-20 px-6" style="background:#0f172a;">
+    <div class="max-w-5xl mx-auto text-center">
+
+    <h2 class="text-4xl md:text-5xl font-bold mb-8" style="color:#f1f5f9;"><span data-i18n="problem.title">O problema atual no uso de IA na educação</span></h2>
+    <p class="text-xl mb-5" style="color:#cbd5e1;"><span data-i18n="problem.desc">A Inteligência Artificial generativa chegou ao ambiente acadêmico — mas seu uso ainda é incerto e mal definido.</span></p>
+
+    <div class="text-lg leading-relaxed space-y-1.5" style="color:#94a3b8;">
+      <p data-i18n="problem.list.1">Em algumas instituições, o uso de IA é proibido.</p>
+      <p data-i18n="problem.list.2">Em outras, é ignorado.</p>
+      <p data-i18n="problem.list.3">Em muitas, é utilizado sem critérios claros.</p>
+    </div>
+
+    <p class="text-lg mt-4 mb-2" style="color:#94a3b8;"><span data-i18n="problem.extra">Além disso, chatbots generativos atuais frequentemente cruzam a linha entre assistência e substituição do trabalho intelectual do aluno.</span></p>
+    <!-- ...existing code... -->
+    <p class="text-xl mt-6 font-semibold" style="color:#f1f5f9;white-space:pre-line;"><span data-i18n="problem.result">O resultado? Professores inseguros, estudantes dependentes de respostas prontas e aprendizado comprometido.</span></p>
+    <p class="text-3xl mt-8 font-bold bg-gradient-to-r from-emerald-400 via-indigo-400 to-purple-500 bg-clip-text text-transparent"><span data-i18n="problem.solution">AtenaAI foi criada para mudar esse cenário.</span></p>
+
+  </div>
+</section>
+
+<section class="w-full py-20 px-6" style="background:#1e293b;">
+    <div class="max-w-6xl mx-auto text-center">
+     <div class="mb-12 flex justify-center">
+      <img src="/../assets/icons/atenaai-logo.png" alt="Logo AtenaAI" style="width:80px;height:80px;object-fit:contain;" />
+     </div>
+      <div id="about-dynamic"></div>
+    </div>
+   </section><!-- Features Section -->
+   <section class="w-full py-20 px-6" style="background: #0f172a;">
+    <div class="max-w-6xl mx-auto">
+      <section data-view="student" class="w-full py-20 px-6" style="background: #0f172a;">
+        <div class="max-w-6xl mx-auto">
+          <div id="features-student">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16" style="color: #f1f5f9;" data-i18n="features.title">Como a AtenaAI ajuda no seu aprendizado</h2>
+        <div class="grid md:grid-cols-3 grid-cols-1 gap-8">
+          <!-- Card 1 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Aprendizado guiado -->
+              <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+                <path d="M16 32c-2-8 4-16 12-16 4 0 8 2 10 6 2-2 6-4 10-2 6 2 10 8 8 14-1 3-3 5-6 6 1 2 2 5 1 8-2 6-8 10-14 8-3-1-5-3-6-6-2 2-6 4-10 2-6-2-10-8-8-14 1-3 3-5 6-6-1-2-2-5-1-8z" fill="#fff" stroke="#6366f1" stroke-width="2"/>
+                <path d="M24 24c2-4 8-4 10 0" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M20 32c2 4 8 4 12 0" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M32 40v6" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M44 28c-2-2-6-2-8 0" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M40 36c2 2 6 2 8 0" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.1.title">Aprendizado guiado</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.1.desc">A IA conduz você a raciocinar, não apenas entregar respostas prontas.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Pensamento crítico -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#10b981"/><text x="7" y="16" font-size="10" fill="#fff">?!</text></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.2.title">Pensamento crítico</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.2.desc">Estimula perguntas, hipóteses e construção do conhecimento.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Organização inteligente -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#6366f1"/><path d="M8 8h8v2H8zm0 4h8v2H8z" fill="#fff"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.3.title">Organização inteligente</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.3.desc">Histórico de estudos estruturado para revisão contínua.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Acompanhamento do progresso -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#10b981"/><path d="M7 17v-6m5 6V7m5 10v-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.4.title">Acompanhamento do progresso</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.4.desc">Visualize sua evolução e identifique onde melhorar.</p>
+          </div>
+          <!-- Card 5 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Conforto de estudo -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5" fill="#f1f5f9"/><circle cx="17" cy="12" r="5" fill="#334155"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.5.title">Conforto de estudo</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.5.desc">Interface clara e escura adaptada ao seu ritmo.</p>
+          </div>
+          <!-- Card 6 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Personalização de estudo -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#10b981"/><path d="M12 8a4 4 0 1 1 0 8a4 4 0 0 1 0-8zm0-3v2m0 10v2m-5-5h2m10 0h2m-8.66-6.66l1.41 1.41m6.36 6.36l1.41 1.41m-12.02 0l1.41-1.41m6.36-6.36l1.41-1.41" stroke="#fff" stroke-width="1.5"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.student.6.title">Personalização de estudo</h3>
+            <p style="color: #94a3b8;" data-i18n="features.student.6.desc">A IA se adapta à sua área, nível e objetivos.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+      </section>
+      <section data-view="institution" class="w-full py-20 px-6" style="background: #0f172a;">
+        <div class="max-w-6xl mx-auto">
+          <div id="features-institution">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16" style="color: #f1f5f9;" data-i18n="features.institution.title">Como a AtenaAI apoia professores e instituições</h2>
+        <div class="grid md:grid-cols-3 grid-cols-1 gap-8">
+          <!-- Card 1 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Controle pedagógico -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#6366f1"/><path d="M8 8h8v2H8zm0 4h8v2H8z" fill="#fff"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.1.title">Controle pedagógico</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.1.desc">Acompanhe como os alunos interagem com a IA.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Feedbacks inteligentes -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#10b981"/><path d="M7 17v-6m5 6V7m5 10v-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.2.title">Feedbacks inteligentes</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.2.desc">Métricas reais sobre progresso e dificuldades.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- IA guiada por aprendizagem -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8a8 8 0 0 1-8 8Zm-1-7V7h2v6Zm0 4v-2h2v2Z" fill="#6366f1"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.3.title">IA guiada por aprendizagem</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.3.desc">A IA orienta o raciocínio, não entrega respostas prontas.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Histórico acadêmico rastreável -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#6366f1"/><path d="M8 8h8v2H8zm0 4h8v2H8z" fill="#fff"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.4.title">Histórico acadêmico rastreável</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.4.desc">Conversas organizadas por aluno ou turma.</p>
+          </div>
+          <!-- Card 5 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Ambiente seguro -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="8" rx="2" fill="#10b981"/><path d="M12 14v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="13" r="1" fill="#fff"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.5.title">Ambiente seguro</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.5.desc">Proteção de dados educacionais.</p>
+          </div>
+          <!-- Card 6 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Integração simples -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#6366f1"/><path d="M8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.6.title">Integração simples</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.6.desc">Funciona como complemento ao método atual.</p>
+          </div>
+          <!-- Card 7 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Relatórios pedagógicos -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#10b981"/><path d="M8 8h8v2H8zm0 4h8v2H8z" fill="#fff"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.7.title">Relatórios pedagógicos</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.7.desc">Relatórios automáticos de evolução da turma.</p>
+          </div>
+          <!-- Card 8 -->
+          <div class="card-hover p-8 rounded-xl" style="background: #1e293b; border: 2px solid #334155;">
+            <div class="mb-4"> <!-- Diretrizes de uso responsável -->
+              <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="#6366f1"/><path d="M12 8v8m4-4H8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3 class="text-2xl font-semibold mb-3" style="color: #f1f5f9;" data-i18n="features.institution.8.title">Diretrizes de uso responsável</h3>
+            <p style="color: #94a3b8;" data-i18n="features.institution.8.desc">Apoio na criação de políticas institucionais de IA.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+    <script>
+      function getCurrentMode() {
+        return document.body.getAttribute('data-mode') || 'student';
+      }
+      const body = document.body;
+      // Alterna bloco de features conforme modo
+      function updateFeaturesBlock(mode) {
+        const studentBlock = document.getElementById('features-student');
+        const instBlock = document.getElementById('features-institution');
+        if (!studentBlock || !instBlock) return;
+        if (mode === 'student') {
+          studentBlock.style.display = '';
+          instBlock.style.display = 'none';
+        } else {
+          studentBlock.style.display = 'none';
+          instBlock.style.display = '';
+        }
+      }
+        // Executa na inicialização
+        updateFeaturesBlock(getCurrentMode());
+        // Hook na função setMode
+        window.setMode = function(mode, save) {
+          if (typeof origSetMode === 'function') origSetMode(mode, save);
+          updateFeaturesBlock(mode);
+        };
+        // Observa mudanças no atributo data-mode do body
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'data-mode') {
+              updateFeaturesBlock(getCurrentMode());
+            }
+          });
+        });
+        observer.observe(body, { attributes: true });
+    </script>
+    </section>
+       <section class="w-full py-12 px-6" style="background:#0f172a;">
+  <div class="max-w-4xl mx-auto text-center">
+  </div>
+</section>
+
+   <section class="w-full py-20 px-6" style="background: #1e293b;">
+    <div class="max-w-6xl mx-auto">
+      <div id="student-diff-block" style="display:none;">
+        <h2 class="text-5xl md:text-6xl font-bold text-center mb-4" style="color: #f1f5f9;" data-i18n="diff.title">Por que a AtenaAI é diferente?</h2>
+        <h3 class="text-xl font-semibold text-center mb-6" style="color: #cbd5e1;" data-i18n="diff.subtitle.students">Para alunos</h3>
+        <ul class="list-disc list-inside space-y-3 text-left max-w-xl mx-auto text-lg md:text-xl" style="color: #cbd5e1;">
+          <li data-i18n="diff.students.1">IA treinada para guiar o raciocínio</li>
+          <li data-i18n="diff.students.2">Respostas adaptadas ao seu nível</li>
+          <li data-i18n="diff.students.3">Não entrega apenas soluções prontas</li>
+          <li data-i18n="diff.students.4">Histórico inteligente de aprendizado</li>
+          <li data-i18n="diff.students.5">Foco em aprendizado real, não cola</li>
+        </ul>
+      </div>
+      <div id="institution-tech-block">
+        <h2 class="text-5xl md:text-6xl font-bold text-center mb-4" style="color: #f1f5f9;" data-i18n="diff.title">Por que a AtenaAI é diferente?</h2>
+        <h3 class="text-xl font-semibold text-center mb-6" style="color: #cbd5e1;" data-i18n="diff.subtitle.institution">Para professores / instituições</h3>
+        <ul class="list-disc list-inside space-y-3 text-left max-w-xl mx-auto text-lg md:text-xl" style="color: #cbd5e1;">
+          <li data-i18n="diff.institution.1">Não substitui o professor — fortalece sua atuação</li>
+          <li data-i18n="diff.institution.2">Permite acompanhar como a IA é utilizada</li>
+          <li data-i18n="diff.institution.3">Gera métricas pedagógicas reais</li>
+          <li data-i18n="diff.institution.4">Evita dependência de respostas prontas</li>
+          <li data-i18n="diff.institution.5">Integra IA ao ensino com responsabilidade</li>
+        </ul>
+      </div>
+    </div>
+   </section>
+    <script>
+      // Alterna bloco de tecnologias/por que é diferente conforme modo e CTA
+      function updateTechOrDiffBlock(mode) {
+        const studentBlock = document.getElementById('student-diff-block');
+        const instBlock = document.getElementById('institution-tech-block');
+        const ctaStudent = document.getElementById('cta-student');
+        const ctaInstitution = document.getElementById('cta-institution');
+        if (!studentBlock || !instBlock || !ctaStudent || !ctaInstitution) return;
+        if (mode === 'student') {
+          studentBlock.style.display = '';
+          instBlock.style.display = 'none';
+          ctaStudent.style.display = '';
+          ctaInstitution.style.display = 'none';
+        } else {
+          studentBlock.style.display = 'none';
+          instBlock.style.display = '';
+          ctaStudent.style.display = 'none';
+          ctaInstitution.style.display = '';
+        }
+      }
+      // Integrar à alternância de modo
+      (function() {
+        const body = document.body;
+        const mode = body.getAttribute('data-mode') || 'student';
+        updateTechOrDiffBlock(mode);
+        // Hook na função setMode
+        const origSetMode = window.setMode;
+        window.setMode = function(mode, save) {
+          if (origSetMode) origSetMode(mode, save);
+          updateTechOrDiffBlock(mode);
+          // Também atualiza o bloco de features
+          if (typeof updateFeaturesBlock === 'function') {
+            updateFeaturesBlock(mode);
+          }
+        };
+      })();
+    </script>
+   <section class="w-full py-20 px-6" style="background:#0f172a;">
+  <div class="max-w-4xl mx-auto text-center">
+
+    <div id="cta-student">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color:#f1f5f9;" data-i18n="cta.title">Pronto para estudar com IA de forma responsável?</h2>
+      <p class="text-xl mb-8" style="color:#94a3b8;" data-i18n="cta.beta.desc">🟢 Beta pública ativa — acesso imediato</p>
+      <a href="https://atenaai.savioemmanuel.com.br" 
+         target="_blank"
+         class="px-10 py-4 rounded-lg font-semibold text-xl bg-emerald-600 text-white hover:bg-emerald-700 transition-all duration-300 hover:scale-105"
+         data-i18n="cta.beta">Entrar na versão beta</a>
+    </div>
+    <div id="cta-institution" style="display:none;">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color:#f1f5f9;" data-i18n="cta.institution.title">Quer implementar IA responsável na sua instituição?</h2>
+      <p class="text-xl mb-6" style="color:#94a3b8;" data-i18n="cta.institution.desc">A AtenaAI está em beta público e aberta a parcerias com professores, escolas e universidades.</p>
+      <p class="text-lg mb-6" style="color:#cbd5e1;" data-i18n="cta.institution.listdesc">Se você deseja:</p>
+      <ul class="list-disc list-inside space-y-2 text-left max-w-xl mx-auto text-lg md:text-xl" style="color: #cbd5e1;">
+        <li data-i18n="cta.institution.list.1">Integrar IA ao ensino de forma ética</li>
+        <li data-i18n="cta.institution.list.2">Manter autonomia docente</li>
+        <li data-i18n="cta.institution.list.3">Melhorar acompanhamento do aprendizado</li>
+        <li data-i18n="cta.institution.list.4">Evitar dependência de respostas prontas</li>
+      </ul>
+      <a href="#contato" class="px-8 py-4 mt-8 rounded-lg font-semibold text-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-all duration-300 hover:scale-105 inline-block" data-i18n="cta.institution.button">Vamos conversar</a>
+    </div>
+  </div>
+</section>
+
+  <section id="contato" class="w-full py-16 px-6" style="background: #1e293b; border-top: 1px solid #334155;">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6" style="color: #f1f5f9;"><span data-i18n="contact.title">Contato</span></h2>
+      <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-lg" style="color: #cbd5e1;">
+        <div class="flex flex-col items-center">
+          <span class="font-semibold mb-1 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="inline-block" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#6366f1" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#6366f1" stroke-width="2" fill="none"/><path d="M3 7l9 6 9-6" stroke="#6366f1" stroke-width="2" fill="none"/></svg>
+            Email
+          </span>
+          <a href="mailto:savioemmanuelsc@gmail.com" class="hover:underline text-indigo-400">savioemmanuelsc@gmail.com</a>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-semibold mb-1 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="inline-block" width="20" height="20" viewBox="0 0 24 24" fill="#6366f1"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-i18n="contact.phone">WhatsApp</span>
+          </span>
+          <a href="https://wa.me/5521997843300" target="_blank" rel="noopener noreferrer" class="hover:underline text-indigo-400">21 99784-3300</a>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-semibold mb-1 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="inline-block" width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#6366f1" stroke-width="2"/><circle cx="7.75" cy="9.75" r="1.25" fill="none" stroke="#6366f1" stroke-width="2"/><path d="M7.75 12.5V17" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/><path d="M12 11.5V17" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5c0-1.1.9-2 2-2s2 .9 2 2V17" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+            LinkedIn
+          </span>
+          <a href="https://www.linkedin.com/in/savio-emmanuel/" target="_blank" rel="noopener noreferrer" class="hover:underline text-indigo-400">/in/savio-emmanuel</a>
+        </div>
+      </div>
+    </div>
+   </section>
+  <footer class="w-full py-8 px-6 text-center" style="background: #0f172a; border-top: 1px solid #334155;">
+<p id="footer-text"><span data-i18n="footer.text">AtenaAI — Plataforma educacional com IA • Desenvolvido por Sávio Emmanuel</span></p>
+    <div class="flex gap-6 justify-center">
+      <a href="https://github.com/svfaca" target="_blank" rel="noopener noreferrer" class="transition-all duration-300" style="color: #6366f1; text-decoration: none;">GitHub</a>
+      <a href="/../" class="transition-all duration-300" style="color: #8b5cf6; text-decoration: none;">Portfólio</a>
+    </div>
+   </footer>
+  </div>
+  <script>
+        // Atualiza a seção "O que é a AtenaAI" conforme o modo
+        function updateAboutSection(mode) {
+          const aboutDynamic = document.getElementById('about-dynamic');
+          if (!aboutDynamic) return;
+          if (mode === 'institution') {
+            aboutDynamic.innerHTML = `
+              <h2 class="text-4xl md:text-5xl font-bold mb-4" style="color:#f1f5f9;"><span data-i18n="about.title">O que é a AtenaAI</span></h2>
+              <div style="width:fit-content;margin:0 auto 18px auto;">
+                <span style="display:inline-block;background:#2d3340;color:#a78bfa;font-weight:700;font-size:1.15rem;padding:6px 18px;border-radius:14px;letter-spacing:0.5px;box-shadow:0 2px 8px #0002;"><span data-i18n="about.badge">para professores & instituições</span></span>
+              </div>
+              <p class="text-xl max-w-3xl mx-auto mb-4" style="color: #cbd5e1;" data-i18n="about.desc.professors"></p>
+              <p class="text-xl max-w-3xl mx-auto mb-4" style="color: #cbd5e1;" data-i18n="about.desc.professors.more"></p>
+              <p class="text-xl max-w-3xl mx-auto mb-6" style="color: #cbd5e1;" data-i18n="about.desc.professors.more2"></p>
+              <div class="text-lg leading-relaxed space-y-1.5 mb-4" style="color:#94a3b8;">
+                <p data-i18n="about.list.1">• O aluno recebe apoio guiado ao aprendizado</p>
+                <p data-i18n="about.list.2">• O professor acompanha como a IA foi utilizada</p>
+                <p data-i18n="about.list.3">• A instituição acessa métricas reais de uso e evolução</p>
+                <p data-i18n="about.list.4">• Feedbacks ajudam a ajustar metodologia e conteúdo</p>
+              </div>
+              <p class="text-xl font-semibold" style="color:#f1f5f9;white-space:pre-line;" data-i18n="about.final.professors"></p>
+            `;
+            // badge is rendered inside the HTML above; no extra insertion needed
+            if (window.translatePage) window.translatePage();
+          } else {
+            // Modo estudante: inserir conteúdo orientado ao estudante conforme pitch
+            aboutDynamic.innerHTML = `
+              <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color:#f1f5f9;"><span data-i18n="about.title">O que é a AtenaAI</span></h2>
+              <p class="text-xl max-w-3xl mx-auto mb-4" style="color: #cbd5e1;" data-i18n="about.desc.students"></p>
+              <p class="text-xl max-w-3xl mx-auto mb-6" style="color: #cbd5e1;" data-i18n="about.desc.students.more"></p>
+            `;
+            // Remove badge se existir
+            const existing = document.getElementById('about-badge');
+            if (existing) existing.remove();
+            if (window.translatePage) window.translatePage();
+          }
+        }
+    // Alternância de modo: estudante/instituição
+    const MODES = {
+      student: 'mode.student',
+      institution: 'mode.institution'
+    };
+    const COLORS = {
+      student: {
+        bg: '#059669', // verde mais escuro
+        hover: '#047857' // verde ainda mais escuro
+      },
+      institution: {
+        bg: '#5b23b4', // roxo mais escuro
+        hover: '#431285' // roxo ainda mais escuro
+      }
+    };
+    (function() {
+      const body = document.body;
+      const btn = document.getElementById('mode-toggle');
+        // Language selector removed; rely on browser/user preference via getUserLang() and localStorage
+      if (!btn) { return; }
+
+      // Atualiza cor do botão conforme modo
+      function updateButtonColor(mode) {
+        btn.style.background = COLORS[mode].bg;
+        btn.style.color = '#fff';
+        btn.onmouseover = function() { btn.style.background = COLORS[mode].hover; };
+        btn.onmouseout = function() { btn.style.background = COLORS[mode].bg; };
+        // Botão das bolinhas
+        const visualBtn = document.getElementById('mode-visual-toggle');
+        if (visualBtn) {
+          visualBtn.style.background = COLORS[mode].bg;
+          visualBtn.style.color = '#fff';
+          visualBtn.style.border = 'none';
+          visualBtn.onmouseover = function() { visualBtn.style.background = COLORS[mode].hover; };
+          visualBtn.onmouseout = function() { visualBtn.style.background = COLORS[mode].bg; };
+        }
+      }
+
+      // Inicializa modo do body
+      function setMode(mode, save = true) {
+        body.setAttribute('data-mode', mode);
+        // Atualiza o label interno sem sobrescrever o conteúdo do botão
+        updateModeToggleLabel(mode);
+        updateButtonColor(mode);
+        updateDots(mode);
+        updateHeroTexts(mode);
+        updateHeroButtonsLayout();
+        updateAboutSection(mode);
+        // Atualiza ambos os blocos de diferenciais/features
+        if (typeof updateFeaturesBlock === 'function') {
+          updateFeaturesBlock(mode);
+        }
+        if (typeof updateTechOrDiffBlock === 'function') {
+          updateTechOrDiffBlock(mode);
+        }
+        if (save) localStorage.setItem('atenaai-mode', mode);
+      }
+
+      // Alterna modo
+      function toggleMode() {
+        const current = body.getAttribute('data-mode') || 'student';
+        const next = current === 'student' ? 'institution' : 'student';
+        setMode(next);
+      }
+
+      // Ler modo salvo e inicializar após o carregamento (garante que i18n/module estejam prontos)
+      const saved = localStorage.getItem('atenaai-mode');
+      window.addEventListener('load', function() {
+        // Aplicar tradução global após carregamento
+        if (window.translatePage) window.translatePage();
+        // Setar o modo salvo (sem persistir novamente)
+        setMode(saved === 'institution' ? 'institution' : 'student', false);
+        // Iniciar ciclo automático
+        if (typeof startAutoCycle === 'function') startAutoCycle();
+      });
+
+
+      // Reinicia o ciclo automático sempre que houver troca manual
+      function manualToggleAndRestartCycle() {
+        toggleMode();
+        if (autoCycleInterval) {
+          clearInterval(autoCycleInterval);
+        }
+        startAutoCycle();
+      }
+
+      // Clique no botão principal: chama diretamente a função local setMode para garantir comportamento consistente
+      btn.addEventListener('click', function() {
+        const current = body.getAttribute('data-mode') || 'student';
+        const next = current === 'student' ? 'institution' : 'student';
+        setMode(next);
+        // Reinicia o ciclo automático
+        if (autoCycleInterval) clearInterval(autoCycleInterval);
+        startAutoCycle();
+      });
+
+      // Alternância automática entre modos a cada 12 segundos
+      let autoCycleInterval;
+      const AUTO_CYCLE_TIME = 30000;
+      function startAutoCycle() {
+        if (autoCycleInterval) clearInterval(autoCycleInterval);
+        autoCycleInterval = setInterval(() => {
+          toggleMode();
+        }, AUTO_CYCLE_TIME);
+      }
+      // startAutoCycle will be invoked on window.load to ensure translations are ready
+
+      // Alterna entre os modos ao clicar no botão das bolinhas
+      const visualBtn = document.getElementById('mode-visual-toggle');
+      if (visualBtn) {
+        visualBtn.addEventListener('click', function() {
+          const current = body.getAttribute('data-mode') || 'student';
+          const next = current === 'student' ? 'institution' : 'student';
+          setMode(next);
+          if (autoCycleInterval) clearInterval(autoCycleInterval);
+          startAutoCycle();
+        });
+      }
+    })();
+
+    // Função para destacar bolinhas conforme modo
+    function updateDots(mode) {
+      const dotStudent = document.getElementById('dot-student');
+      const dotInstitution = document.getElementById('dot-institution');
+      if (!dotStudent || !dotInstitution) return;
+      if (mode === 'student') {
+        dotStudent.style.background = '#fff';
+        dotStudent.style.width = '18px';
+        dotStudent.style.height = '18px';
+        dotStudent.style.boxShadow = '0 0 6px #05966955';
+        dotInstitution.style.background = '#d1d5db';
+        dotInstitution.style.width = '12px';
+        dotInstitution.style.height = '12px';
+        dotInstitution.style.boxShadow = 'none';
+      } else {
+        dotStudent.style.background = '#d1d5db';
+        dotStudent.style.width = '12px';
+        dotStudent.style.height = '12px';
+        dotStudent.style.boxShadow = 'none';
+        dotInstitution.style.background = '#fff';
+        dotInstitution.style.width = '18px';
+        dotInstitution.style.height = '18px';
+        dotInstitution.style.boxShadow = '0 0 6px #7c3aed55';
+      }
+    }
+
+    // Atualiza textos do hero conforme modo
+function updateHeroTexts(mode) {
+  const heroTitle = document.getElementById('hero-title');
+  const heroSubtitle = document.getElementById('hero-subtitle');
+  const ctaPrimary = document.getElementById('cta-primary');
+  const ctaSecondary = document.getElementById('cta-secondary');
+  let ctaSecondaryNote = document.getElementById('cta-secondary-note');
+
+  // Detecta idioma do usuário (usa `getUserLang()` quando disponível)
+  const lang = window.getUserLang ? window.getUserLang() : (navigator.language && navigator.language.startsWith('pt') ? 'pt' : 'en');
+  const dict = (window.i18n && (window.i18n[lang] || window.i18n['pt'] || window.i18n['en'])) || {};
+
+  // Estilização do botão primário (Acessar versão beta)
+  // Para modo instituição/professor, usar cor do botão do modo instituição
+  if (mode === "institution") {
+    ctaPrimary.style.background = COLORS.institution.bg;
+    ctaPrimary.style.color = "#fff";
+    ctaPrimary.style.border = "none";
+    ctaPrimary.style.boxShadow = "0 2px 8px rgba(0,0,0,0.08)";
+    ctaPrimary.style.fontWeight = "600";
+    ctaPrimary.style.fontSize = "1.1rem";
+    ctaPrimary.style.padding = "0.75em 2em";
+    ctaPrimary.style.borderRadius = "2em";
+    ctaPrimary.style.marginBottom = "1em";
+
+    // Ajusta atributos de tradução para usar as chaves de instituição e aplica tradução
+    heroTitle.setAttribute('data-i18n', 'hero.institution.title');
+    heroSubtitle.setAttribute('data-i18n', 'hero.institution.subtitle');
+    if (window.translatePage) window.translatePage();
+
+    // Atualiza texto do resultado com base no modo
+    const problemResultSpan = document.querySelector('[data-i18n="problem.result"]');
+    if (problemResultSpan) {
+      const resultText = dict['problem.result.institution'] || dict['problem.result'] || '';
+      if (dict['problem.result'] && dict['problem.result'].includes('{result}')) {
+        // Usa template se houver
+        const template = dict['problem.result'];
+        problemResultSpan.textContent = template.replace('{result}', dict['problem.result.institution'] || dict['problem.result.student'] || '');
+      } else {
+        problemResultSpan.textContent = resultText;
+      }
+    }
+
+    if (ctaSecondaryNote) {
+      ctaSecondaryNote.style.textAlign = 'center';
+      ctaSecondaryNote.style.maxWidth = '360px';
+      ctaSecondaryNote.style.margin = '0 auto 0.5rem auto';
+      ctaSecondaryNote.textContent = dict['hero.institution.note'] || ctaSecondaryNote.textContent;
+      ctaSecondary.parentNode.insertBefore(ctaSecondaryNote, ctaSecondary);
+    }
+    ctaSecondary.textContent = dict['cta.institution.button'] || ctaSecondary.textContent;
+    ctaSecondary.setAttribute('href', '#contato');
+    ctaSecondary.setAttribute('target', '');
+    ctaSecondary.setAttribute('rel', '');
+  } else {
+    ctaPrimary.style.background = COLORS.student.bg;
+    ctaPrimary.style.color = "#fff";
+    ctaPrimary.style.border = "none";
+    ctaPrimary.style.boxShadow = "0 2px 8px rgba(0,0,0,0.08)";
+    ctaPrimary.style.fontWeight = "600";
+    ctaPrimary.style.fontSize = "1.1rem";
+    ctaPrimary.style.padding = "0.75em 2em";
+    ctaPrimary.style.borderRadius = "2em";
+    ctaPrimary.style.marginBottom = "1em";
+    // Ajusta atributos de tradução para o modo estudante e aplica tradução
+    heroTitle.setAttribute('data-i18n', 'hero.title');
+    heroSubtitle.setAttribute('data-i18n', 'hero.subtitle');
+    if (window.translatePage) window.translatePage();
+    ctaPrimary.textContent = dict['hero.cta_primary'] || ctaPrimary.textContent;
+    ctaSecondary.textContent = dict['cta.students.button'] || dict['hero.cta_secondary'] || ctaSecondary.textContent;
+    ctaSecondary.setAttribute('href', '#contato');
+    ctaSecondary.setAttribute('target', '');
+    ctaSecondary.setAttribute('rel', '');
+
+    // Atualiza texto do resultado com base no modo
+    const problemResultSpan = document.querySelector('[data-i18n="problem.result"]');
+    if (problemResultSpan) {
+      const resultText = dict['problem.result.student'] || dict['problem.result'] || '';
+      if (dict['problem.result'] && dict['problem.result'].includes('{result}')) {
+        const template = dict['problem.result'];
+        problemResultSpan.textContent = template.replace('{result}', dict['problem.result.student'] || dict['problem.result.institution'] || '');
+      } else {
+        problemResultSpan.textContent = resultText;
+      }
+    }
+
+    if (ctaSecondaryNote) {
+      ctaSecondaryNote.remove();
+    }
+  }
+  updateHeroButtonsLayout();
+}
+
+// Ajuste para botões lado a lado no hero
+function updateHeroButtonsLayout() {
+  const ctaPrimary = document.getElementById('cta-primary');
+  const ctaSecondary = document.getElementById('cta-secondary');
+  const ctaSecondaryNote = document.getElementById('cta-secondary-note');
+  if (!ctaPrimary || !ctaSecondary) return;
+  const btnContainer = ctaPrimary.parentNode;
+  btnContainer.style.display = 'flex';
+  btnContainer.style.flexDirection = 'column';
+  btnContainer.style.justifyContent = 'center';
+  btnContainer.style.alignItems = 'center';
+  btnContainer.style.gap = '0.7rem';
+  ctaPrimary.style.margin = '0';
+  ctaSecondary.style.margin = '0';
+  if (ctaSecondaryNote) {
+    ctaSecondaryNote.style.position = 'static';
+    ctaSecondaryNote.style.top = 'unset';
+    ctaSecondaryNote.style.margin = '0.2rem 0 0.1rem 0';
+    ctaSecondaryNote.style.maxWidth = '180px';
+    ctaSecondaryNote.style.textAlign = 'center';
+    ctaSecondaryNote.style.display = 'block';
+  }
+}
+  </script>
+  <script>
+const defaultConfig = {
+  background_color: "#0f172a",
+  surface_color: "#1e293b",
+  text_color: "#f1f5f9",
+  primary_action_color: "#6366f1",
+  secondary_action_color: "#8b5cf6",
+  font_family: "Space Grotesk",
+  font_size: 16,
+
+  hero_title: "AtenaAI — IA Acadêmica que apoia o aprendizado de forma responsável",
+  hero_subtitle: "Uma plataforma educacional com Inteligência Artificial projetada para auxiliar estudantes no processo de aprendizagem — sem substituir o raciocínio ou o papel do professor.",
+  hero_cta_primary: "Acessar versão beta",
+  hero_cta_secondary: "Ver GitHub",
+
+  about_title: "O que é a AtenaAI",
+  about_description: "AtenaAI é uma plataforma educacional inteligente que utiliza IA para apoiar estudantes em seus estudos. Em vez de entregar respostas prontas, a IA guia, explica e estimula o pensamento crítico, promovendo aprendizado real e responsável.",
+
+  footer_text: "AtenaAI — Plataforma educacional com IA | Desenvolvido por Sávio Emmanuel"
+};
+
+
+    async function onConfigChange(config) {
+      const baseFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = `'${baseFont}', sans-serif`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      // Apply font family and size
+      document.body.style.fontFamily = baseFontStack;
+      
+      // Update hero section
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.style.fontSize = `${baseSize * 3}px`;
+        heroTitle.style.fontFamily = baseFontStack;
+      }
+
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) {
+        heroSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+        heroSubtitle.style.fontFamily = baseFontStack;
+      }
+
+      const ctaPrimary = document.getElementById('cta-primary');
+      if (ctaPrimary) {
+        ctaPrimary.style.background = primaryActionColor;
+        ctaPrimary.style.fontSize = `${baseSize * 1.125}px`;
+        ctaPrimary.style.fontFamily = baseFontStack;
+      }
+
+      const ctaSecondary = document.getElementById('cta-secondary');
+      if (ctaSecondary) {
+        ctaSecondary.style.color = primaryActionColor;
+        ctaSecondary.style.fontSize = `${baseSize * 1.125}px`;
+        ctaSecondary.style.fontFamily = baseFontStack;
+      }
+
+      // Update about section
+      const aboutTitle = document.getElementById('about-title');
+      if (aboutTitle) {
+        // Preserve translation keys; only adjust styles
+        aboutTitle.style.color = textColor;
+        aboutTitle.style.fontSize = `${baseSize * 2.5}px`;
+        aboutTitle.style.fontFamily = baseFontStack;
+      }
+
+      const aboutDescription = document.getElementById('about-description');
+      if (aboutDescription) {
+        // Preserve translation keys; only adjust styles
+        aboutDescription.style.fontSize = `${baseSize * 1.25}px`;
+        aboutDescription.style.fontFamily = baseFontStack;
+      }
+
+      // Update footer
+      const footerText = document.getElementById('footer-text');
+      if (footerText) {
+        // Preserve translation keys; only adjust styles
+        footerText.style.fontSize = `${baseSize * 1.125}px`;
+        footerText.style.fontFamily = baseFontStack;
+      }
+
+      // Update background colors
+      document.body.style.background = backgroundColor;
+
+      // Update all headings
+      const allHeadings = document.querySelectorAll('h2, h3');
+      allHeadings.forEach(heading => {
+        heading.style.color = textColor;
+        heading.style.fontFamily = baseFontStack;
+        
+        if (heading.tagName === 'H2') {
+          heading.style.fontSize = `${baseSize * 2.5}px`;
+        } else if (heading.tagName === 'H3') {
+          heading.style.fontSize = `${baseSize * 1.5}px`;
+        }
+      });
+
+      // Update all paragraphs
+      const allParagraphs = document.querySelectorAll('p');
+      allParagraphs.forEach(p => {
+        if (!p.id) {
+          p.style.fontSize = `${baseSize}px`;
+        }
+        p.style.fontFamily = baseFontStack;
+      });
+
+      // Update buttons in CTA section
+      const ctaButtons = document.querySelectorAll('section:nth-last-child(2) a');
+      if (ctaButtons.length >= 2) {
+        ctaButtons[0].style.background = primaryActionColor;
+        ctaButtons[1].style.background = secondaryActionColor;
+        ctaButtons.forEach(btn => {
+          btn.style.fontSize = `${baseSize * 1.25}px`;
+          btn.style.fontFamily = baseFontStack;
+        });
+      }
+
+      // Update links
+      const links = document.querySelectorAll('a');
+      links.forEach((link, index) => {
+        link.style.color = index % 2 === 0 ? primaryActionColor : secondaryActionColor;
+        link.style.fontSize = `${baseSize}px`;
+        link.style.fontFamily = baseFontStack;
+      });
+
+    // Reaplica traduções caso o dicionário esteja disponível
+    if (window.translatePage) window.translatePage();
+    }
+
+    const capabilities = {
+      recolorables: [
+        {
+          get: () => window.elementSdk.config.background_color || defaultConfig.background_color,
+          set: (value) => {
+            window.elementSdk.config.background_color = value;
+            window.elementSdk.setConfig({ background_color: value });
+          }
+        },
+        {
+          get: () => window.elementSdk.config.surface_color || defaultConfig.surface_color,
+          set: (value) => {
+            window.elementSdk.config.surface_color = value;
+            window.elementSdk.setConfig({ surface_color: value });
+          }
+        },
+        {
+          get: () => window.elementSdk.config.text_color || defaultConfig.text_color,
+          set: (value) => {
+            window.elementSdk.config.text_color = value;
+            window.elementSdk.setConfig({ text_color: value });
+          }
+        },
+        {
+          get: () => window.elementSdk.config.primary_action_color || defaultConfig.primary_action_color,
+          set: (value) => {
+            window.elementSdk.config.primary_action_color = value;
+            window.elementSdk.setConfig({ primary_action_color: value });
+          }
+        },
+        {
+          get: () => window.elementSdk.config.secondary_action_color || defaultConfig.secondary_action_color,
+          set: (value) => {
+            window.elementSdk.config.secondary_action_color = value;
+            window.elementSdk.setConfig({ secondary_action_color: value });
+          }
+        }
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => window.elementSdk.config.font_family || defaultConfig.font_family,
+        set: (value) => {
+          window.elementSdk.config.font_family = value;
+          window.elementSdk.setConfig({ font_family: value });
+        }
+      },
+      fontSizeable: {
+        get: () => window.elementSdk.config.font_size || defaultConfig.font_size,
+        set: (value) => {
+          window.elementSdk.config.font_size = value;
+          window.elementSdk.setConfig({ font_size: value });
+        }
+      }
+    };
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["hero_cta_primary", config.hero_cta_primary || defaultConfig.hero_cta_primary],
+        ["hero_cta_secondary", config.hero_cta_secondary || defaultConfig.hero_cta_secondary],
+        ["about_title", config.about_title || defaultConfig.about_title],
+        ["about_description", config.about_description || defaultConfig.about_description],
+        ["footer_text", config.footer_text || defaultConfig.footer_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: () => capabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+</body>
+</html>
