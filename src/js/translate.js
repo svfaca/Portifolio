@@ -105,11 +105,11 @@ const translations = {
     'contato.desc': 'Fique à vontade para me chamar por e-mail, telefone ou redes sociais!',
     'contato.cta': 'Vamos conversar sobre agentes de IA, evals ou oportunidades?',
     seo: {
-      title: 'Sávio Emmanuel | Engenheiro de IA Aplicada: avaliação e confiabilidade de agentes',
+      title: 'Sávio Emmanuel | Engenharia de IA Aplicada: avaliação e confiabilidade de agentes',
       description: 'Engenharia de IA aplicada na Monest. Construo e avalio agentes de IA em produção com tool calling, evals e observabilidade.',
-      ogTitle: 'Sávio Emmanuel | Engenheiro de IA Aplicada: avaliação e confiabilidade de agentes',
+      ogTitle: 'Sávio Emmanuel | Engenharia de IA Aplicada: avaliação e confiabilidade de agentes',
       ogDescription: 'Engenharia de IA aplicada na Monest. Construo e avalio agentes de IA em produção com tool calling, evals e observabilidade.',
-      twitterTitle: 'Sávio Emmanuel | Engenheiro de IA Aplicada: avaliação e confiabilidade de agentes',
+      twitterTitle: 'Sávio Emmanuel | Engenharia de IA Aplicada: avaliação e confiabilidade de agentes',
       twitterDescription: 'Engenharia de IA aplicada na Monest. Construo e avalio agentes de IA em produção com tool calling, evals e observabilidade.',
       ogLocale: 'pt_BR'
     }
