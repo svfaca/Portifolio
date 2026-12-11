@@ -109,7 +109,7 @@ O portfólio suporta português e inglês com tradução automática baseado no 
 2. **Hero** - Apresentação principal
 3. **Sobre** - Breve descrição
 4. **Skills** - Competências com barras de progresso
-5. **Projetos** - Portfólio de trabalhos (Monest, AtenaAI, Computer Vision)
+5. **Projetos** - Portfólio de trabalhos (Monest, AtenaAI, UNIFESO Explorer)
 6. **Certificações** - Qualificações
 7. **Contato** - Informações de contato
 8. **Footer** - Rodapé com créditos

@@ -428,14 +428,16 @@ initMobileMenu();
     const cards = Array.from(document.querySelectorAll('[data-project-card]'));
 
     const collapseAllCards = () => {
+      // Desktop: cards abertos por padrão. Mobile: fechados por padrão.
+      const collapseOnLoad = window.matchMedia('(max-width: 767px)').matches;
       cards.forEach((card) => {
         const toggleButton = card.querySelector('[data-project-toggle]');
 
-        card.classList.add('is-collapsed');
+        card.classList.toggle('is-collapsed', collapseOnLoad);
 
         if (toggleButton) {
-          toggleButton.setAttribute('aria-expanded', 'false');
-          toggleButton.setAttribute('aria-label', 'Abrir detalhes');
+          toggleButton.setAttribute('aria-expanded', String(!collapseOnLoad));
+          toggleButton.setAttribute('aria-label', collapseOnLoad ? 'Abrir detalhes' : 'Fechar detalhes');
         }
       });
     };

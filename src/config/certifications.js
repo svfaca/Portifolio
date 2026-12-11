@@ -18,7 +18,7 @@ export const certifications = {
       id: 1,
       nome: "Bacharelado em Ciência da Computação",
       instituicao: "Feso - Fundação Educacional Serra dos Órgãos",
-      data: "jan 2024 - dez 2027",
+      data: "jan 2024 - previsão / expected 2028",
       tipo: "pdf",
       arquivo: "3934aabc-b615-4df8-8f32-4415e3f25bf2.pdf",
       importancia: 1,
@@ -220,7 +220,7 @@ export const certifications = {
     },
     {
       id: 20,
-      nome: "AUXIILIAR ADMINISTRATIVO",
+      nome: "AUXILIAR ADMINISTRATIVO",
       instituicao: "Associação CAMP Teresópolis",
       data: "dez 2019",
       tipo: "pdf",
