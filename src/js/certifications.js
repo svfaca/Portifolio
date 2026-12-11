@@ -130,7 +130,10 @@ export class CertificationsManager {
 
   createCertCard(cert) {
     const isLink = cert.tipo === 'link';
-    const isPDF = cert.tipo === 'pdf';
+    const isPDF = cert.tipo === 'pdf' && !!cert.arquivo;
+    // Certificados sem arquivo/link (tipo "texto") aparecem como cartão informativo, sem link
+    const hasLink = isLink || isPDF;
+    const tag = hasLink ? 'a' : 'div';
     
     let href = '#';
     if (isLink) {
@@ -182,7 +185,7 @@ export class CertificationsManager {
     }
 
     return `
-      <a href="${href}" ${(isLink || isPDF) ? 'target="_blank" rel="noopener noreferrer"' : ''} class="glass-card rounded-xl overflow-hidden card-hover group block h-full hover:border-emerald-400/50 relative">
+      <${tag} ${hasLink ? `href="${href}" target="_blank" rel="noopener noreferrer"` : ''} class="glass-card rounded-xl overflow-hidden card-hover group block h-full hover:border-emerald-400/50 relative">
         <div class="absolute inset-0" style="${backgroundStyle}"></div>
         <div class="absolute inset-0 ${overlayClass}"></div>
         
@@ -198,17 +201,17 @@ export class CertificationsManager {
             <p class="text-${hasLogo ? 'gray' : 'slate'}-${hasLogo ? '300' : '600'} text-xs mb-1">${cert.instituicao}</p>
             <p class="text-${hasLogo ? 'gray' : 'slate'}-${hasLogo ? '400' : '500'} text-xs font-mono mb-3">${cert.data}</p>
             
-            <div class="w-full pt-2 border-t ${hasLogo ? 'border-slate-400/30' : 'border-slate-200'}">
+            ${hasLink ? `<div class="w-full pt-2 border-t ${hasLogo ? 'border-slate-400/30' : 'border-slate-200'}">
               <span class="text-${hasLogo ? 'emerald' : 'emerald'}-${hasLogo ? '300' : '600'} text-xs font-semibold inline-flex items-center gap-1">
                 ${isPDF ? (window.translations[lang]['cert.btn.vercertificado'] || '📄 Ver Certificado') : 'Link'}
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                 </svg>
               </span>
-            </div>
+            </div>` : ''}
           </div>
         </div>
-      </a>
+      </${tag}>
     `;
   }
 

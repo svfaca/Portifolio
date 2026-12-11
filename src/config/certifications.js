@@ -214,8 +214,7 @@ export const certifications = {
       nome: "Suporte Básico de Vida (Primeiros Socorros)",
       instituicao: "Serviço de Atendimento Móvel de Urgência -- SAMU região serrana",
       data: "ago 2025",
-      tipo: "pdf",
-      arquivo: "Sávio Emmanuel Silva da Conceição CPF [REMOVIDO].pdf",
+      tipo: "texto",
       importancia: 3,
       descricao: "Certificação de primeiros socorros"
     },
