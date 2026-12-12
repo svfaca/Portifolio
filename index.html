@@ -103,14 +103,6 @@
           <div class="flex items-center gap-2">
             <a href="#top" class="text-base font-bold gradient-text font-mono cursor-pointer hover:scale-110 transition-transform">&lt;/&gt;</a>
           </div>
-          <!-- Idioma (mobile) -->
-          <div class="md:hidden flex items-center gap-3 ml-auto mr-3">
-            <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
-              <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
-              <span class="text-slate-400" aria-hidden="true">|</span>
-              <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
-            </div>
-          </div>
           <!-- Menu Mobile: Hambúrguer -->
           <div class="md:hidden flex items-center">
               <button id="mobile-menu-button"
@@ -144,8 +136,9 @@
        bg-white/90 dark:bg-slate-950/95 backdrop-blur border-l border-gray-200 dark:border-slate-800
        shadow-2xl flex flex-col p-8 gap-6 animate-fade-in">
 
-    <!-- Top bar: Theme toggle + Close button -->
+    <!-- Top bar: Theme toggle + idioma | Close button -->
     <div class="flex items-center justify-between w-full mb-2">
+      <div class="flex items-center gap-3">
       <button id="theme-toggle-mobile" class="text-orange-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-600 transition-colors">
         <svg id="sun-icon-mobile" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -154,14 +147,15 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
         </svg>
       </button>
+      <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+        <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
+        <span class="text-slate-400" aria-hidden="true">|</span>
+        <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
+      </div>
+      </div>
       <button id="close-mobile-menu" class="text-slate-600 dark:text-slate-300 hover:text-red-600 text-2xl">
         ✕
       </button>
-    </div>
-    <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
-      <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
-      <span class="text-slate-400" aria-hidden="true">|</span>
-      <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
     </div>
 
     <a href="#sobre" class="text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-red-600" data-i18n="menu.sobre">Sobre</a>
