@@ -798,6 +798,11 @@ body:not(.dark) .fog-layer-2 {
   padding: 3px;
 }
 
+/* Logos monocromáticos pretos (ex.: MCP) ficam claros no tema escuro */
+.dark .tech-item img.logo-mono {
+  filter: invert(1);
+}
+
 .dark .tech-item {
   color: #ffffff;
 }
