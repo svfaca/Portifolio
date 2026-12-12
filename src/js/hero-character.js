@@ -16,16 +16,16 @@ const SCALE = 2;
 // Ciclo: real -> personagem com a próxima animação -> só olhos/piscadas -> real ...
 // Ciclo: aceno (novo, enquadramento largo) -> sorriso -> fogo -> código -> logos (assistentes de IA) -> repete
 // Ordem do ciclo: sempre começa na foto real; a 1ª animação é o aceno, a 2ª os assistentes de IA
-// (logos); depois sorteia entre sorriso, fogo e código, sem repetir a mesma duas vezes seguidas
-// (as três passam antes de repetir qualquer uma). Aceno e logos só aparecem na abertura.
+// (logos); depois sorteia entre TODOS os cinco clipes (aceno, logos, sorriso, fogo e código),
+// sem repetir a mesma animação duas vezes seguidas (as cinco passam antes de repetir qualquer uma).
 const OPENING = ['greet', 'logos'];
-const RANDOM_POOL = ['smile', 'fire', 'coding'];
+const RANDOM_POOL = ['greet', 'logos', 'smile', 'fire', 'coding'];
 const ANIMATIONS = [...OPENING, ...RANDOM_POOL];
 // Clipes de enquadramento largo (laptop/cotovelos saem do quadro 695x1100):
 // ficam numa camada mais larga que a foto, sem máscara.
 const WIDE_CLIPS = new Set(['greet', 'fire', 'coding', 'logos']);
 const WIDE = { padL: 215, padR: 200 };
-const WIDE_FADE_MS = 280;
+const WIDE_FADE_MS = 200;
 const FIRST_REAL_MS = 4000;
 const REAL_MS = 5000;
 const AFTER_CLICK_REAL_MS = 1400;
@@ -52,7 +52,9 @@ const LOGO_IN_START = 2.25;   // mãos começam a abrir
 const LOGO_IN_STEP = 0.17;    // intervalo entre um logo e o próximo
 const LOGO_IN_DUR = 0.45;
 const LOGO_TAP = 5.8;         // dedo toca o ar
-const LOGO_TAP_INDEX = 2;     // deepseek: o logo mais perto do dedo
+const LOGO_TAP_INDEX = 2;     // posição do logo mais perto do dedo (onde ele toca)
+// A cada exibição do clipe dos logos, o logo tocado pelo dedo é sorteado entre estes quatro.
+const TAP_POOL = ['chatgpt', 'claude', 'grok_bot', 'deepseek'];
 const LOGO_OUT_START = 6.55;  // braços voltam a cruzar por volta de 7,0-7,3 s
 const LOGO_OUT_STEP = 0.05;
 const LOGO_OUT_DUR = 0.42;
@@ -118,8 +120,8 @@ class HeroCharacter {
     this.logosReady = null;
     this.pos = { x: 0, y: 0 };
     this.target = { x: RANGE.xRest, y: 0 };
-    this.nextLook = 0;
-    this.nextBlink = performance.now() + rand(1800, 4000);
+    this.nextLook = performance.now() + rand(1500, 2500);
+    this.nextBlink = performance.now() + rand(2200, 4000);
     this.blink = null;
     this.visible = false;
     this.running = false;
@@ -166,6 +168,7 @@ class HeroCharacter {
     if (should && !this.running) {
       this.running = true;
       this.last = performance.now();
+      if (!this.clip) this.calmEyes(this.last);
       requestAnimationFrame((t) => this.tick(t));
     } else if (!should) {
       this.running = false;
@@ -195,6 +198,22 @@ class HeroCharacter {
     }
   }
 
+  // Ao (re)aparecer: nada de piscada nem olhar sorteado nos primeiros instantes; os olhos
+  // começam no olhar do quadro (0,0), exatamente como na imagem parada.
+  calmEyes(now) {
+    this.nextLook = Math.max(this.nextLook, now + rand(1100, 1900));
+    this.nextBlink = Math.max(this.nextBlink, now + rand(1700, 2800));
+  }
+
+  resetEyes() {
+    this.restRequested = false;
+    this.blink = null;
+    this.pos.x = 0; this.pos.y = 0;
+    this.target.x = 0; this.target.y = 0;
+    this.calmEyes(performance.now());
+    if (this.ready) this.draw();
+  }
+
   tick(now) {
     if (!this.running) return;
     const dt = Math.min(64, now - this.last);
@@ -208,7 +227,7 @@ class HeroCharacter {
       const k = 1 - Math.exp(-dt / 70);
       this.pos.x += (this.target.x - this.pos.x) * k;
       this.pos.y += (this.target.y - this.pos.y) * k;
-      if (!this.blink && now > this.nextBlink) {
+      if (!this.blink && !this.restRequested && !this.clip && now > this.nextBlink) {
         this.blink = { start: now, double: Math.random() < 0.15 };
       }
       this.draw(now);
@@ -298,7 +317,8 @@ class HeroCharacter {
   }
 
   extendRandom() {
-    const last = this.randomSeq[this.randomSeq.length - 1];
+    // última animação que passou (na virada da abertura para o sorteio, é a última da abertura: logos)
+    const last = this.randomSeq.length ? this.randomSeq[this.randomSeq.length - 1] : OPENING[OPENING.length - 1];
     if (!this.randomBag.length) {
       const bag = RANDOM_POOL.slice();
       for (let j = bag.length - 1; j > 0; j -= 1) {
@@ -315,6 +335,7 @@ class HeroCharacter {
   async showCharacter() {
     const token = Symbol('cycle');
     this.cycleToken = token;
+    if (!this.active && !this.clip) this.resetEyes();
     await this.setActive(true);
     if (this.cycleToken !== token) return;
     const name = this.nameAt(this.animIndex);
@@ -398,7 +419,28 @@ class HeroCharacter {
     return this.logosReady;
   }
 
+  // Sorteia o logo que o dedo toca e troca o conteúdo dos dois slots (posição + imagens seguem juntas,
+  // inclusive a variante branca do modo escuro). Não repete o logo tocado na exibição anterior.
+  shuffleTapLogo() {
+    if (!this.logoEls.length) return;
+    if (!this.logoAt) this.logoAt = LOGOS.map((l) => l.name);
+    const opts = TAP_POOL.filter((n) => n !== this.lastTap);
+    const pick = opts[Math.floor(Math.random() * opts.length)];
+    this.lastTap = pick;
+    const from = this.logoAt.indexOf(pick);
+    const to = LOGO_TAP_INDEX;
+    if (from !== to && from >= 0) {
+      const a = this.logoEls[from]; const b = this.logoEls[to];
+      const kidsA = [...a.childNodes]; const kidsB = [...b.childNodes];
+      kidsA.forEach((n) => b.appendChild(n));
+      kidsB.forEach((n) => a.appendChild(n));
+      [this.logoAt[from], this.logoAt[to]] = [this.logoAt[to], this.logoAt[from]];
+    }
+    this.logoEls.forEach((el, i) => { el.dataset.logo = this.logoAt[i]; });
+  }
+
   startLogos(v) {
+    this.shuffleTapLogo();
     this.stopLogos();
     if (!this.logoLayer) return;
     this.logoLayer.classList.add('is-active');
@@ -465,13 +507,20 @@ class HeroCharacter {
 
   restEyes() {
     return new Promise((resolve) => {
-      this.restRequested = true;
-      this.blink = null;
-      window.setTimeout(() => {
-        this.pos.x = 0; this.pos.y = 0;
-        if (this.ready) this.draw();
-        resolve();
-      }, 220);
+      this.restRequested = true; // trava novas piscadas; a em andamento termina sozinha (sem corte seco)
+      const t0 = performance.now();
+      const settle = () => {
+        const waited = performance.now() - t0;
+        if ((waited >= 220 && !this.blink) || waited >= 520) {
+          this.blink = null;
+          this.pos.x = 0; this.pos.y = 0;
+          if (this.ready) this.draw();
+          resolve();
+        } else {
+          window.setTimeout(settle, 30);
+        }
+      };
+      window.setTimeout(settle, 220);
     });
   }
 
@@ -487,16 +536,20 @@ class HeroCharacter {
     });
   }
 
+  // Espera o vídeo (ainda invisível) apresentar alguns quadros: o decodificador já está
+  // "quente" quando ele aparece, sem engasgo no começo (principalmente no celular).
   waitFirstFrame(v) {
     return new Promise((resolve) => {
       if (typeof v.requestVideoFrameCallback === 'function') {
+        let n = 0;
         const check = (_now, meta) => {
-          if (meta.mediaTime <= 0.25) resolve();
+          n += 1;
+          if (n >= 4 || meta.mediaTime >= 0.12) resolve();
           else v.requestVideoFrameCallback(check);
         };
         v.requestVideoFrameCallback(check);
       } else {
-        const onT = () => { if (v.currentTime > 0) { v.removeEventListener('timeupdate', onT); resolve(); } };
+        const onT = () => { if (v.currentTime > 0.1) { v.removeEventListener('timeupdate', onT); resolve(); } };
         v.addEventListener('timeupdate', onT);
       }
       window.setTimeout(resolve, 2000);
