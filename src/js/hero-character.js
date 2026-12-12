@@ -14,7 +14,12 @@ const BLINK_FRAMES = [0, 1, 2, 3, 4];
 const BLINK_MS = [38, 38, 50, 42, 48];
 const SCALE = 2;
 // Ciclo: real -> personagem com a próxima animação -> só olhos/piscadas -> real ...
-const ANIMATIONS = ['greet', 'smile'];
+const ANIMATIONS = ['greet', 'smile', 'fire', 'coding'];
+// Clipes de enquadramento largo (laptop/cotovelos saem do quadro 695x1100):
+// ficam numa camada mais larga que a foto, com máscara própria.
+const WIDE_CLIPS = new Set(['fire', 'coding']);
+const WIDE = { padL: 215, padR: 200 };
+const WIDE_FADE_MS = 280;
 const FIRST_REAL_MS = 4000;
 const REAL_MS = 5000;
 const AFTER_CLICK_REAL_MS = 1400;
@@ -68,6 +73,14 @@ class HeroCharacter {
     this.eyeLayer = document.createElement('canvas');
     this.irisLayer = document.createElement('canvas');
     [this.eyeLayer, this.irisLayer].forEach((c) => { c.width = REGION.w * SCALE; c.height = REGION.h * SCALE; });
+    this.wide = document.createElement('div');
+    this.wide.className = 'hero-clips-wide';
+    this.wide.setAttribute('aria-hidden', 'true');
+    Object.assign(this.wide.style, {
+      left: `${(-WIDE.padL / FRAME_W) * 100}%`,
+      width: `${((FRAME_W + WIDE.padL + WIDE.padR) / FRAME_W) * 100}%`
+    });
+    this.toggle.appendChild(this.wide);
     this.pos = { x: 0, y: 0 };
     this.target = { x: RANGE.xRest, y: 0 };
     this.nextLook = 0;
@@ -280,7 +293,7 @@ class HeroCharacter {
     v.setAttribute('muted', '');
     v.preload = 'auto';
     v.src = `${BASE}${name}.webm`;
-    this.layer.appendChild(v);
+    (WIDE_CLIPS.has(name) ? this.wide : this.layer).appendChild(v);
     this.videos[name] = v;
     return v;
   }
@@ -290,7 +303,8 @@ class HeroCharacter {
   preloadClips() {
     if (!this.clipsAllowed() || this.preloaded) return;
     this.preloaded = true;
-    ANIMATIONS.forEach((n) => this.getVideo(n));
+    // só os clipes leves de início; fogo e código carregam sob demanda (prefetch do próximo)
+    ANIMATIONS.filter((n) => !WIDE_CLIPS.has(n)).forEach((n) => this.getVideo(n));
   }
 
   restEyes() {
@@ -336,6 +350,18 @@ class HeroCharacter {
   async playClip(name) {
     if (!this.clipsAllowed() || !this.active || !this.isShown()) return false;
     const v = this.getVideo(name);
+    // prefetch do próximo clipe do ciclo (carregamento sob demanda)
+    this.getVideo(ANIMATIONS[this.animIndex % ANIMATIONS.length]);
+    if (v.readyState < 3) {
+      // ainda carregando: espera um pouco; se não chegar, pula este clipe
+      await new Promise((resolve) => {
+        const ok = () => { v.removeEventListener('canplaythrough', ok); v.removeEventListener('canplay', ok); resolve(); };
+        v.addEventListener('canplay', ok);
+        v.addEventListener('canplaythrough', ok);
+        window.setTimeout(ok, 4000);
+      });
+      if (v.readyState < 2 || !this.active) return false;
+    }
     const token = Symbol(name);
     this.clipToken = token;
     this.clip = name;
@@ -349,7 +375,7 @@ class HeroCharacter {
     // O quadro 0 do vídeo é o mesmo quadro da imagem parada: aparece por cima (fade curto),
     // só depois a imagem e os olhos são escondidos.
     v.classList.add('is-playing');
-    await new Promise((r) => window.setTimeout(r, FADE_MS + 20));
+    await new Promise((r) => window.setTimeout(r, (WIDE_CLIPS.has(name) ? WIDE_FADE_MS : FADE_MS) + 20));
     if (this.clipToken !== token) return false;
     this.toggle.classList.add('clip-playing');
     await new Promise((resolve) => {
@@ -377,7 +403,7 @@ class HeroCharacter {
     Object.values(this.videos).forEach((o) => {
       if (!o.classList.contains('is-playing')) return;
       o.classList.remove('is-playing');
-      window.setTimeout(() => { o.pause(); this.rewind(o); }, FADE_MS + 40);
+      window.setTimeout(() => { o.pause(); this.rewind(o); }, WIDE_FADE_MS + 60);
     });
     this.update();
   }
@@ -388,7 +414,7 @@ class HeroCharacter {
     Object.values(this.videos).forEach((o) => {
       o.pause();
       o.classList.remove('is-playing');
-      window.setTimeout(() => this.rewind(o), FADE_MS + 40);
+      window.setTimeout(() => this.rewind(o), WIDE_FADE_MS + 60);
     });
     this.toggle.classList.remove('clip-playing');
     this.clip = null;
