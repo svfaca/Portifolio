@@ -287,6 +287,7 @@ class HeroCharacter {
     if (this.videos[name]) return this.videos[name];
     const v = document.createElement('video');
     v.className = 'hero-clip';
+    if (name === 'greet') v.classList.add('hero-clip-greet');
     v.muted = true;
     v.playsInline = true;
     v.setAttribute('playsinline', '');

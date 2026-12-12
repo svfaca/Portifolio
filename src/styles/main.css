@@ -1270,7 +1270,7 @@ body:not(.dark) .fog-layer-2 {
 }
 
 /* Camada larga para clipes de enquadramento amplo (fogo, código): mais larga que a foto,
-   com máscara própria (contorno inferior oval, laterais livres para laptop e cotovelos). */
+   com máscara própria no mobile; no desktop fica sem máscara. */
 .hero-clips-wide {
   position: absolute;
   top: 0;
@@ -1323,26 +1323,31 @@ body:not(.dark) .fog-layer-2 {
   }
 }
 
-/* Desktop: contorno inferior curvo (oval), com cantos de baixo arredondados
-   e pena larga: o antebraço cortado do aceno, os cotovelos e a base da camisa
-   se dissolvem no fundo sem linhas retas. O centro de baixo do tronco
-   continua visível; só a borda final some suavemente.
-   Sem cartão/retângulo. Mobile mantém o fade lateral/inferior acima. */
+/* Desktop: sem máscara no idle, na foto real, no sorriso, no fogo e no código.
+   Só o clipe do aceno (tchau) recebe um fade suave nas laterais inferiores
+   (cantos de baixo à esquerda e à direita), para dissolver o antebraço cortado.
+   Como a máscara fica no próprio vídeo do aceno, ela entra e sai junto com o
+   fade do clipe, sem salto. Mobile mantém o fade lateral/inferior acima. */
 .hero-character-card {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .profile-toggle img.profile-image.animated,
-  .profile-toggle .hero-character {
-    -webkit-mask-image: url("/assets/images/profile/interactive/egg-mask.png");
+  .profile-toggle .hero-character .hero-clip.hero-clip-greet {
+    -webkit-mask-image: url("/assets/images/profile/interactive/wave-corners-mask.png");
     -webkit-mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
-    mask-image: url("/assets/images/profile/interactive/egg-mask.png");
+    mask-image: url("/assets/images/profile/interactive/wave-corners-mask.png");
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     /* o degradê está no canal alfa do PNG */
     mask-mode: alpha;
     -webkit-mask-source-type: alpha;
+  }
+
+  /* clipes largos (fogo, código): sem o contorno oval no desktop */
+  .hero-clips-wide {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
