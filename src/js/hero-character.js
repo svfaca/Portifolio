@@ -1,9 +1,9 @@
 // Personagem interativo do hero: olhos que seguem o cursor/toque, piscadas
 // naturais e clipes curtos (sorriso no hover, aceno ao aparecer).
 const BASE = '/assets/images/profile/interactive/';
-const FRAME_W = 720;
-const FRAME_H = 1140;
-const REGION = { x: 268, y: 190, w: 214, h: 78 };
+const FRAME_W = 695;
+const FRAME_H = 1100;
+const REGION = { x: 256, y: 195, w: 214, h: 78 };
 const EYES = [
   { cx: 52, cy: 37.5, sx: 21, sy: 20.5 },
   { cx: 158, cy: 40, sx: 21, sy: 21 }
@@ -13,6 +13,13 @@ const RANGE = { xMin: -6, xMax: 8, yMin: -2.6, yMax: 2.6, xRest: 1.5 };
 const BLINK_FRAMES = [0, 1, 2, 3, 4];
 const BLINK_MS = [38, 38, 50, 42, 48];
 const SCALE = 2;
+// Ciclo: real -> personagem com a próxima animação -> só olhos/piscadas -> real ...
+const ANIMATIONS = ['greet', 'smile'];
+const FIRST_REAL_MS = 4000;
+const REAL_MS = 5000;
+const AFTER_CLICK_REAL_MS = 1400;
+const IDLE_AFTER_CLIP_MS = 6000;
+const FADE_MS = 140;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ua = navigator.userAgent;
@@ -86,35 +93,17 @@ class HeroCharacter {
       this.update();
     }, { threshold: 0.15 }).observe(this.toggle);
 
-    let userClick = 0;
-    this.toggle.addEventListener('click', () => { userClick = performance.now(); }, true);
     new MutationObserver(() => {
       const active = this.toggle.classList.contains('active');
-      if (active && !this.wasActive && this.toggle.getClientRects().length) {
-        const byUser = performance.now() - userClick < 1500;
-        const greeted = sessionStorage.getItem('hero-greeted') === '1';
-        if (byUser || !greeted) {
-          sessionStorage.setItem('hero-greeted', '1');
-          window.setTimeout(() => this.playGreet(), 650);
-        }
-      }
       if (!active && this.wasActive) this.stopClip();
       this.wasActive = active;
       this.update();
     }).observe(this.toggle, { attributes: true, attributeFilter: ['class'] });
     this.wasActive = this.toggle.classList.contains('active');
 
-    // Sorriso no hover só com mouse (toque continua sendo o toggle de foto)
-    this.toggle.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      this.hovering = true;
-      this.smileIn();
-    });
-    this.toggle.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      this.hovering = false;
-      this.smileOut();
-    });
+    this.toggle.addEventListener('profile-cycle-click', () => this.onUserClick());
+    this.animIndex = 0;
+    this.schedule(FIRST_REAL_MS, () => this.showCharacter());
     document.addEventListener('visibilitychange', () => this.update());
     this.draw();
     this.update();
@@ -131,7 +120,6 @@ class HeroCharacter {
     } else if (!should) {
       this.running = false;
     }
-    this.toggle.classList.toggle('character-busy', !!this.clip || (this.hovering && this.active));
   }
 
   chooseTarget(now) {
@@ -161,7 +149,7 @@ class HeroCharacter {
     if (!this.running) return;
     const dt = Math.min(64, now - this.last);
     this.last = now;
-    if (!this.clip) {
+    if (!this.clip || this.restRequested) {
       if (this.restRequested) {
         this.target.x = 0; this.target.y = 0;
       } else {
@@ -225,6 +213,62 @@ class HeroCharacter {
     ctx.drawImage(this.eyeLayer, 0, 0);
   }
 
+  // ---------- ciclo ----------
+  isShown() { return this.toggle.getClientRects().length > 0; }
+
+  schedule(ms, fn) {
+    window.clearTimeout(this.cycleTimer);
+    this.cycleTimer = window.setTimeout(() => {
+      if (!this.isShown() || document.hidden) { this.schedule(1000, fn); return; }
+      fn();
+    }, ms);
+  }
+
+  setActive(on) {
+    return new Promise((resolve) => {
+      const attempt = () => {
+        if (this.toggle.classList.contains('active') === on) { resolve(); return; }
+        if (this.toggle.classList.contains('animating') || typeof this.toggle.__toggleProfile !== 'function') {
+          window.setTimeout(attempt, 120);
+          return;
+        }
+        this.toggle.__toggleProfile();
+        window.setTimeout(resolve, 820); // troca acontece aos 350 ms; efeito termina aos 800 ms
+      };
+      attempt();
+    });
+  }
+
+  async showCharacter() {
+    const token = Symbol('cycle');
+    this.cycleToken = token;
+    await this.setActive(true);
+    if (this.cycleToken !== token) return;
+    const name = ANIMATIONS[this.animIndex % ANIMATIONS.length];
+    this.animIndex += 1;
+    await this.playClip(name);
+    if (this.cycleToken !== token) return;
+    this.schedule(IDLE_AFTER_CLIP_MS, () => this.showReal(REAL_MS));
+  }
+
+  async showReal(nextMs) {
+    const token = Symbol('cycle');
+    this.cycleToken = token;
+    this.stopClip();
+    await this.setActive(false);
+    if (this.cycleToken !== token) return;
+    this.schedule(nextMs, () => this.showCharacter());
+  }
+
+  onUserClick() {
+    window.clearTimeout(this.cycleTimer);
+    if (this.toggle.classList.contains('active')) {
+      this.showReal(AFTER_CLICK_REAL_MS);
+    } else {
+      this.showCharacter();
+    }
+  }
+
   // ---------- clipes ----------
   getVideo(name) {
     if (this.videos[name]) return this.videos[name];
@@ -246,89 +290,110 @@ class HeroCharacter {
   preloadClips() {
     if (!this.clipsAllowed() || this.preloaded) return;
     this.preloaded = true;
-    ['greet', 'smile-in', 'smile-out'].forEach((n) => this.getVideo(n));
+    ANIMATIONS.forEach((n) => this.getVideo(n));
   }
 
   restEyes() {
     return new Promise((resolve) => {
       this.restRequested = true;
-      window.setTimeout(resolve, 220);
+      this.blink = null;
+      window.setTimeout(() => {
+        this.pos.x = 0; this.pos.y = 0;
+        if (this.ready) this.draw();
+        resolve();
+      }, 220);
     });
   }
 
-  async playClip(name, { startAt = 0, hold = false, noRest = false } = {}) {
-    if (!this.clipsAllowed() || !this.active) return false;
+  // Volta o vídeo (escondido) para o quadro 0 e espera o seek terminar,
+  // para nunca exibir um quadro antigo (ex.: o último quadro da execução anterior).
+  rewind(v) {
+    return new Promise((resolve) => {
+      if (v.currentTime === 0 && !v.seeking && v.readyState >= 2) { resolve(); return; }
+      const done = () => { v.removeEventListener('seeked', done); resolve(); };
+      v.addEventListener('seeked', done);
+      try { v.currentTime = 0; } catch (_) { done(); }
+      window.setTimeout(done, 1500);
+    });
+  }
+
+  waitFirstFrame(v) {
+    return new Promise((resolve) => {
+      if (typeof v.requestVideoFrameCallback === 'function') {
+        const check = (_now, meta) => {
+          if (meta.mediaTime <= 0.25) resolve();
+          else v.requestVideoFrameCallback(check);
+        };
+        v.requestVideoFrameCallback(check);
+      } else {
+        const onT = () => { if (v.currentTime > 0) { v.removeEventListener('timeupdate', onT); resolve(); } };
+        v.addEventListener('timeupdate', onT);
+      }
+      window.setTimeout(resolve, 2000);
+    });
+  }
+
+  async playClip(name) {
+    if (!this.clipsAllowed() || !this.active || !this.isShown()) return false;
     const v = this.getVideo(name);
     const token = Symbol(name);
     this.clipToken = token;
-    if (!this.clip && !noRest) await this.restEyes();
-    if (this.clipToken !== token || !this.active) return false;
     this.clip = name;
     this.update();
-    try { v.currentTime = startAt; } catch (_) { /* ignore */ }
+    await Promise.all([this.restEyes(), this.rewind(v)]);
+    if (this.clipToken !== token || !this.active) { this.finishClip(token); return false; }
+    const first = this.waitFirstFrame(v);
     try { await v.play(); } catch (_) { this.finishClip(token); return false; }
-    const show = () => {
-      if (this.clipToken !== token) return;
-      Object.values(this.videos).forEach((o) => { if (o !== v) { o.classList.remove('is-playing'); o.pause(); } });
-      v.classList.add('is-playing');
-      this.toggle.classList.add('clip-playing');
-    };
-    if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(show);
-    else window.setTimeout(show, 30);
+    await first;
+    if (this.clipToken !== token) return false;
+    // O quadro 0 do vídeo é o mesmo quadro da imagem parada: aparece por cima (fade curto),
+    // só depois a imagem e os olhos são escondidos.
+    v.classList.add('is-playing');
+    await new Promise((r) => window.setTimeout(r, FADE_MS + 20));
+    if (this.clipToken !== token) return false;
+    this.toggle.classList.add('clip-playing');
     await new Promise((resolve) => {
+      if (v.ended) { resolve(); return; }
       const done = () => { v.removeEventListener('ended', done); resolve(); };
       v.addEventListener('ended', done);
       this.cancelWait = done;
     });
     if (this.clipToken !== token) return false;
-    if (!hold) this.finishClip(token);
+    this.finishClip(token);
     return true;
   }
 
   finishClip(token) {
     if (token && this.clipToken !== token) return;
-    this.toggle.classList.remove('clip-playing');
-    Object.values(this.videos).forEach((o) => o.classList.remove('is-playing'));
+    this.clipToken = null;
     this.clip = null;
     this.restRequested = false;
     this.pos.x = 0; this.pos.y = 0;
-    this.nextLook = 0;
-    this.draw();
+    this.nextLook = performance.now() + 900;
+    this.nextBlink = Math.max(this.nextBlink, performance.now() + 1200);
+    if (this.ready) this.draw();
+    // imagem + olhos voltam por baixo; o vídeo (no último quadro = imagem parada) some em fade
+    this.toggle.classList.remove('clip-playing');
+    Object.values(this.videos).forEach((o) => {
+      if (!o.classList.contains('is-playing')) return;
+      o.classList.remove('is-playing');
+      window.setTimeout(() => { o.pause(); this.rewind(o); }, FADE_MS + 40);
+    });
     this.update();
   }
 
   stopClip() {
     this.clipToken = null;
-    Object.values(this.videos).forEach((o) => { o.pause(); o.classList.remove('is-playing'); });
     if (this.cancelWait) this.cancelWait();
+    Object.values(this.videos).forEach((o) => {
+      o.pause();
+      o.classList.remove('is-playing');
+      window.setTimeout(() => this.rewind(o), FADE_MS + 40);
+    });
     this.toggle.classList.remove('clip-playing');
     this.clip = null;
     this.restRequested = false;
-    this.smiling = false;
     this.update();
-  }
-
-  playGreet() {
-    if (this.clip || !this.active) return;
-    this.playClip('greet');
-  }
-
-  async smileIn() {
-    if (!this.active || this.clip) return;
-    this.smiling = true;
-    await this.playClip('smile-in', { hold: true });
-    if (!this.hovering && this.smiling) this.smileOut();
-  }
-
-  smileOut() {
-    if (!this.smiling) return;
-    const vin = this.videos['smile-in'];
-    if (this.clip !== 'smile-in' || !vin) return;
-    this.smiling = false;
-    vin.pause();
-    const remaining = vin.ended || !vin.duration ? 0 : Math.max(0, vin.duration - vin.currentTime);
-    this.clip = null;
-    this.playClip('smile-out', { startAt: remaining, noRest: true });
   }
 }
 
@@ -342,7 +407,7 @@ function initHeroCharacters() {
     const c = new HeroCharacter(toggle, layer);
     c.init().then(() => {
       const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 1500));
-      idle(() => { if (toggle.getClientRects().length) c.preloadClips(); }, { timeout: 3000 });
+      idle(() => { if (toggle.getClientRects().length) c.preloadClips(); }, { timeout: 2500 });
     }).catch(() => {});
     window.__heroCharacters = (window.__heroCharacters || []).concat(c);
   });

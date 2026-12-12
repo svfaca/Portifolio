@@ -558,16 +558,26 @@ initProfileToggle() {
   };
 
   profiles.forEach(profile => {
+    // Com o personagem interativo (e sem reduced-motion), o ciclo real -> personagem
+    // é controlado por src/js/hero-character.js; aqui só expomos a troca e o clique.
+    const cycleManaged = !prefersReducedMotion && !!profile.querySelector('.hero-character');
+    profile.__toggleProfile = () => toggleProfile(profile);
+
     // Click manual
     profile.addEventListener('click', (event) => {
       if (!isOpaqueProfileClick(profile, event)) {
         return;
       }
 
+      if (cycleManaged) {
+        profile.dispatchEvent(new CustomEvent('profile-cycle-click'));
+        return;
+      }
+
       toggleProfile(profile);
     });
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || cycleManaged) {
       return;
     }
 
