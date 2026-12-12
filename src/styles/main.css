@@ -1302,5 +1302,8 @@ body:not(.dark) .fog-layer-2 {
     mask-image: url("/assets/images/profile/interactive/egg-mask.png");
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
+    /* o degradê está no canal alfa do PNG */
+    mask-mode: alpha;
+    -webkit-mask-source-type: alpha;
   }
 }
