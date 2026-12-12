@@ -572,18 +572,24 @@ initProfileToggle() {
     }
 
     // Comportamento automático ao carregar
-    // Aguarda 4 segundos, alterna para animada, aguarda 2 segundos, volta
-    setTimeout(() => {
-      // Vai para a imagem animada
+    // Aguarda 4 segundos, alterna para animada, aguarda 4 segundos, volta.
+    // Se o personagem interativo estiver ocupado (aceno/sorriso/hover), espera terminar.
+    const autoToggle = (profile) => {
+      if (profile.classList.contains('character-busy')) {
+        setTimeout(() => autoToggle(profile), 1200);
+        return;
+      }
       toggleProfile(profile);
+    };
 
-      // Aguarda 4 segundos e volta à imagem normal
+    setTimeout(() => {
+      autoToggle(profile);
+
       setTimeout(() => {
-        toggleProfile(profile);
+        autoToggle(profile);
 
-        // Inicia o loop de alternância automática a cada 15 segundos
         setInterval(() => {
-          toggleProfile(profile);
+          autoToggle(profile);
         }, 15000);
       }, 4000);
     }, 4000);
@@ -591,7 +597,7 @@ initProfileToggle() {
 
   const preloadSources = [
     '/assets/images/profile/pic.avif',
-    '/assets/images/profile/pic-animated.avif'
+    '/assets/images/profile/interactive/idle.webp'
   ];
 
   preloadSources.forEach((src) => {
