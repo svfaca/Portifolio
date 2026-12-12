@@ -1209,23 +1209,9 @@ body:not(.dark) .fog-layer-2 {
   }
 }
 
-/* ===== MOBILE: hero photo smaller + About full width (desktop unchanged) ===== */
+/* ===== MOBILE: About full width (desktop unchanged) ===== */
 @media (max-width: 767px) {
-  #hero .hero-mobile-photo {
-    margin-bottom: 1.5rem;
-  }
-
-  #hero .hero-mobile-photo .hero-image-wrapper {
-    max-width: min(200px, 52vw);
-  }
-
   #sobre .glass-card {
     padding: 1.5rem 1.25rem;
-  }
-}
-
-@media (max-width: 374px) {
-  #hero .hero-mobile-photo .hero-image-wrapper {
-    max-width: min(176px, 50vw);
   }
 }
