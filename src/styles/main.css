@@ -1215,3 +1215,14 @@ body:not(.dark) .fog-layer-2 {
     padding: 1.5rem 1.25rem;
   }
 }
+
+/* ===== MOBILE: hero spacing tightened around the full-size photo (desktop unchanged) ===== */
+@media (max-width: 767px) {
+  #hero h1 {
+    margin-bottom: 0.25rem;
+  }
+
+  #hero .order-2.md\:hidden.mb-16 {
+    margin-bottom: 1.25rem;
+  }
+}
