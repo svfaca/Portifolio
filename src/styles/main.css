@@ -1270,21 +1270,13 @@ body:not(.dark) .fog-layer-2 {
 }
 
 /* Camada larga para clipes de enquadramento amplo (fogo, código): mais larga que a foto,
-   com máscara própria no mobile; no desktop fica sem máscara. */
+   sem máscara (desktop e mobile). */
 .hero-clips-wide {
   position: absolute;
   top: 0;
   height: 100%;
   z-index: 4;
   pointer-events: none;
-  -webkit-mask-image: url("/assets/images/profile/interactive/wide-mask.png");
-  mask-image: url("/assets/images/profile/interactive/wide-mask.png");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  mask-mode: alpha;
-  -webkit-mask-source-type: alpha;
 }
 
 .profile-toggle .hero-clips-wide .hero-clip {
@@ -1306,48 +1298,83 @@ body:not(.dark) .fog-layer-2 {
   .hero-clips-wide { display: none; }
 }
 
-/* Moldura do personagem.
-   Mobile: fade suave nas bordas (aprovado).
-   Desktop: cartão arredondado sutil; o braço do aceno "sai" pela borda do cartão. */
 .profile-toggle .hero-clip {
   transition: opacity 0.14s linear;
 }
 
-@media (max-width: 1023px) {
-  .profile-toggle img.profile-image.animated,
-  .profile-toggle .hero-character {
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, #000 86%, transparent 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-    mask-composite: intersect;
-  }
+/* Personagem e clipes sem máscara nem contorno/fade nas bordas (desktop e mobile). */
+
+/* Logos dos assistentes de IA sobrepostos ao clipe "logos" (posição/escala via JS, sincronizado ao currentTime).
+   Ficam na camada larga, acima do vídeo. Tamanho 9,6% da camada larga no desktop (~66 px) e 12,5% no celular (~54 px). */
+.hero-logos {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
 }
 
-/* Desktop: sem máscara no idle, na foto real, no sorriso, no fogo e no código.
-   Só o clipe do aceno (tchau) recebe um fade suave nas laterais inferiores
-   (cantos de baixo à esquerda e à direita), para dissolver o antebraço cortado.
-   Como a máscara fica no próprio vídeo do aceno, ela entra e sai junto com o
-   fade do clipe, sem salto. Mobile mantém o fade lateral/inferior acima. */
-.hero-character-card {
+.hero-logos.is-active {
+  visibility: visible;
+}
+
+.hero-logo {
+  position: absolute;
+  display: block;
+  width: 9.6%;
+  aspect-ratio: 1 / 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+}
+
+.hero-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* grok e chatgpt são pretos: no modo escuro usa a versão branca */
+.hero-logo img.is-dark-variant {
   display: none;
 }
 
-@media (min-width: 1024px) {
-  .profile-toggle .hero-character .hero-clip.hero-clip-greet {
-    -webkit-mask-image: url("/assets/images/profile/interactive/wave-corners-mask.png");
-    -webkit-mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-image: url("/assets/images/profile/interactive/wave-corners-mask.png");
-    mask-size: 100% 100%;
-    mask-repeat: no-repeat;
-    /* o degradê está no canal alfa do PNG */
-    mask-mode: alpha;
-    -webkit-mask-source-type: alpha;
-  }
+html.dark .hero-logo img.has-dark-variant {
+  display: none;
+}
 
-  /* clipes largos (fogo, código): sem o contorno oval no desktop */
-  .hero-clips-wide {
-    -webkit-mask-image: none;
-    mask-image: none;
+html.dark .hero-logo img.is-dark-variant {
+  display: block;
+}
+
+/* O aceno novo e o clipe dos logos usam a camada larga (1110x1100), que passa da foto
+   para os lados. Em telas onde essa sobra seria cortada pela borda da janela, o
+   personagem é deslocado (desktop) ou reduzido (celular) só o necessário. */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  #hero .lg\:justify-end {
+    padding-right: clamp(0px, calc(1600px - 100vw + 30px), 140px);
   }
+}
+
+/* O aceno novo (1150x1100) é um pouco mais largo à direita que a camada larga (1110x1100),
+   para as pontas dos dedos não serem cortadas no pico do aceno. Mesma escala e mesmo alinhamento à esquerda. */
+.profile-toggle .hero-clips-wide .hero-clip.hero-clip-greet {
+  right: auto;
+  width: calc(100% * 1150 / 1110);
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  #hero .order-2.md\:hidden .hero-image-wrapper {
+    max-width: min(380px, calc((100vw - 8px) / 1.414));
+    transform: translateX(calc(-0.0555 * min(380px, (100vw - 8px) / 1.414)));
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-logo { width: 12.5%; }
 }

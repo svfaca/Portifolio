@@ -14,10 +14,11 @@ const BLINK_FRAMES = [0, 1, 2, 3, 4];
 const BLINK_MS = [38, 38, 50, 42, 48];
 const SCALE = 2;
 // Ciclo: real -> personagem com a próxima animação -> só olhos/piscadas -> real ...
-const ANIMATIONS = ['greet', 'smile', 'fire', 'coding'];
+// Ciclo: aceno (novo, enquadramento largo) -> sorriso -> fogo -> código -> logos (assistentes de IA) -> repete
+const ANIMATIONS = ['greet', 'smile', 'fire', 'coding', 'logos'];
 // Clipes de enquadramento largo (laptop/cotovelos saem do quadro 695x1100):
-// ficam numa camada mais larga que a foto, com máscara própria.
-const WIDE_CLIPS = new Set(['fire', 'coding']);
+// ficam numa camada mais larga que a foto, sem máscara.
+const WIDE_CLIPS = new Set(['greet', 'fire', 'coding', 'logos']);
 const WIDE = { padL: 215, padR: 200 };
 const WIDE_FADE_MS = 280;
 const FIRST_REAL_MS = 4000;
@@ -25,6 +26,31 @@ const REAL_MS = 5000;
 const AFTER_CLICK_REAL_MS = 1400;
 const IDLE_AFTER_CLIP_MS = 6000;
 const FADE_MS = 140;
+
+// Logos reais dos assistentes de IA, sobrepostos em código durante o clipe "logos" (v3).
+// Posições no quadro largo 1110x1100 (centro de cada logo), escolhidas para ficarem em volta
+// da cabeça e dos ombros, nunca sobre o rosto, e dentro da área visível no celular.
+const LOGOS = [
+  { name: 'meta_ai', x: 262, y: 112, dark: false },
+  { name: 'gemini', x: 380, y: 72, dark: false },
+  { name: 'deepseek', x: 222, y: 232, dark: false },
+  { name: 'copilot', x: 236, y: 478, dark: false },
+  { name: 'grok', x: 766, y: 70, dark: true },
+  { name: 'grok_bot', x: 884, y: 104, dark: false },
+  { name: 'chatgpt', x: 902, y: 296, dark: true },
+  { name: 'claude', x: 884, y: 484, dark: false }
+];
+const WIDE_W = FRAME_W + WIDE.padL + WIDE.padR;
+const WIDE_H = FRAME_H;
+// coreografia (segundos do currentTime do clipe)
+const LOGO_IN_START = 2.25;   // mãos começam a abrir
+const LOGO_IN_STEP = 0.17;    // intervalo entre um logo e o próximo
+const LOGO_IN_DUR = 0.45;
+const LOGO_TAP = 5.8;         // dedo toca o ar
+const LOGO_TAP_INDEX = 2;     // deepseek: o logo mais perto do dedo
+const LOGO_OUT_START = 6.55;  // braços voltam a cruzar por volta de 7,0-7,3 s
+const LOGO_OUT_STEP = 0.05;
+const LOGO_OUT_DUR = 0.42;
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ua = navigator.userAgent;
@@ -81,6 +107,10 @@ class HeroCharacter {
       width: `${((FRAME_W + WIDE.padL + WIDE.padR) / FRAME_W) * 100}%`
     });
     this.toggle.appendChild(this.wide);
+    this.logoLayer = null;
+    this.logoEls = [];
+    this.logoRAF = 0;
+    this.logosReady = null;
     this.pos = { x: 0, y: 0 };
     this.target = { x: RANGE.xRest, y: 0 };
     this.nextLook = 0;
@@ -301,11 +331,106 @@ class HeroCharacter {
 
   clipsAllowed() { return !reduceMotion && canWebmAlpha && this.ready; }
 
+  // ---------- logos ----------
+  ensureLogos() {
+    if (this.logosReady) return this.logosReady;
+    this.logoLayer = document.createElement('div');
+    this.logoLayer.className = 'hero-logos';
+    this.logoLayer.setAttribute('aria-hidden', 'true');
+    const loads = [];
+    LOGOS.forEach((cfg, i) => {
+      const el = document.createElement('span');
+      el.className = 'hero-logo';
+      el.style.left = `${(cfg.x / WIDE_W) * 100}%`;
+      el.style.top = `${(cfg.y / WIDE_H) * 100}%`;
+      const srcs = cfg.dark ? [`${cfg.name}.webp`, `${cfg.name}_white.webp`] : [`${cfg.name}.webp`];
+      srcs.forEach((f, k) => {
+        const img = document.createElement('img');
+        img.className = k === 0 ? 'hero-logo-img' : 'hero-logo-img hero-logo-img-dark';
+        if (k === 1) img.classList.add('is-dark-variant');
+        if (cfg.dark && k === 0) img.classList.add('has-dark-variant');
+        img.alt = '';
+        img.decoding = 'async';
+        img.draggable = false;
+        loads.push(new Promise((resolve) => {
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+        }));
+        img.src = `${BASE}logos/${f}`;
+        el.appendChild(img);
+      });
+      el.dataset.i = String(i);
+      this.logoLayer.appendChild(el);
+      this.logoEls.push(el);
+    });
+    this.wide.appendChild(this.logoLayer);
+    this.logosReady = Promise.all(loads);
+    return this.logosReady;
+  }
+
+  startLogos(v) {
+    this.stopLogos();
+    if (!this.logoLayer) return;
+    this.logoLayer.classList.add('is-active');
+    const loop = () => {
+      if (this.clip !== 'logos') { this.stopLogos(); return; }
+      this.drawLogos(v.currentTime);
+      this.logoRAF = window.requestAnimationFrame(loop);
+    };
+    this.logoRAF = window.requestAnimationFrame(loop);
+  }
+
+  stopLogos() {
+    if (this.logoRAF) window.cancelAnimationFrame(this.logoRAF);
+    this.logoRAF = 0;
+    if (this.logoLayer) this.logoLayer.classList.remove('is-active');
+    this.logoEls.forEach((el) => { el.style.opacity = '0'; });
+  }
+
+  drawLogos(t) {
+    const easeOutBack = (u) => { const c = 1.70158; const q = u - 1; return 1 + (c + 1) * q * q * q + c * q * q; };
+    const clamp01 = (u) => Math.max(0, Math.min(1, u));
+    this.logoEls.forEach((el, i) => {
+      const tIn = LOGO_IN_START + i * LOGO_IN_STEP;
+      const tOut = LOGO_OUT_START + i * LOGO_OUT_STEP;
+      let opacity = 0; let scale = 0.3; let dx = 0; let dy = 0;
+      if (t >= tIn && t < tOut + LOGO_OUT_DUR) {
+        const u = clamp01((t - tIn) / LOGO_IN_DUR);
+        opacity = clamp01(u * 1.6);
+        scale = 0.3 + 0.7 * easeOutBack(u);
+        // flutuação/órbita suave depois de aparecer
+        const ft = Math.max(0, t - tIn - LOGO_IN_DUR);
+        const ph = i * 1.37;
+        const amp = Math.min(1, ft / 0.6);
+        dx = Math.sin(ft * 1.15 + ph) * 7 * amp;
+        dy = Math.cos(ft * 0.9 + ph * 1.3) * 9 * amp + Math.sin(ft * 1.7 + ph) * 3 * amp;
+        // toque do dedo: o logo mais perto dá um pulinho
+        if (i === LOGO_TAP_INDEX) {
+          const b = (t - LOGO_TAP) / 0.55;
+          if (b > 0 && b < 1) {
+            const k = Math.sin(b * Math.PI);
+            dy -= 26 * k;
+            scale *= 1 + 0.22 * k;
+          }
+        }
+        // saída: encolhe e some antes dos braços cruzarem de novo
+        if (t >= tOut) {
+          const o = clamp01((t - tOut) / LOGO_OUT_DUR);
+          const e = o * o;
+          opacity *= 1 - e;
+          scale *= 1 - 0.75 * e;
+        }
+      }
+      el.style.opacity = opacity.toFixed(3);
+      el.style.transform = `translate(-50%, -50%) translate(${dx.toFixed(2)}%, ${dy.toFixed(2)}%) scale(${scale.toFixed(3)})`;
+    });
+  }
+
   preloadClips() {
     if (!this.clipsAllowed() || this.preloaded) return;
     this.preloaded = true;
     // só os clipes leves de início; fogo e código carregam sob demanda (prefetch do próximo)
-    ANIMATIONS.filter((n) => !WIDE_CLIPS.has(n)).forEach((n) => this.getVideo(n));
+    ANIMATIONS.filter((n) => !WIDE_CLIPS.has(n) || n === 'greet').forEach((n) => this.getVideo(n));
   }
 
   restEyes() {
@@ -352,7 +477,9 @@ class HeroCharacter {
     if (!this.clipsAllowed() || !this.active || !this.isShown()) return false;
     const v = this.getVideo(name);
     // prefetch do próximo clipe do ciclo (carregamento sob demanda)
-    this.getVideo(ANIMATIONS[this.animIndex % ANIMATIONS.length]);
+    const next = ANIMATIONS[this.animIndex % ANIMATIONS.length];
+    this.getVideo(next);
+    if (name === 'logos' || next === 'logos') this.ensureLogos();
     if (v.readyState < 3) {
       // ainda carregando: espera um pouco; se não chegar, pula este clipe
       await new Promise((resolve) => {
@@ -372,10 +499,15 @@ class HeroCharacter {
     const first = this.waitFirstFrame(v);
     try { await v.play(); } catch (_) { this.finishClip(token); return false; }
     await first;
-    if (this.clipToken !== token) return false;
+    if (this.clipToken !== token) { this.stopLogos(); return false; }
     // O quadro 0 do vídeo é o mesmo quadro da imagem parada: aparece por cima (fade curto),
     // só depois a imagem e os olhos são escondidos.
     v.classList.add('is-playing');
+    if (name === 'logos') {
+      await this.ensureLogos();
+      if (this.clipToken !== token) return false;
+      this.startLogos(v);
+    }
     await new Promise((r) => window.setTimeout(r, (WIDE_CLIPS.has(name) ? WIDE_FADE_MS : FADE_MS) + 20));
     if (this.clipToken !== token) return false;
     this.toggle.classList.add('clip-playing');
@@ -400,6 +532,7 @@ class HeroCharacter {
     this.nextBlink = Math.max(this.nextBlink, performance.now() + 1200);
     if (this.ready) this.draw();
     // imagem + olhos voltam por baixo; o vídeo (no último quadro = imagem parada) some em fade
+    this.stopLogos();
     this.toggle.classList.remove('clip-playing');
     Object.values(this.videos).forEach((o) => {
       if (!o.classList.contains('is-playing')) return;
@@ -411,6 +544,7 @@ class HeroCharacter {
 
   stopClip() {
     this.clipToken = null;
+    this.stopLogos();
     if (this.cancelWait) this.cancelWait();
     Object.values(this.videos).forEach((o) => {
       o.pause();
