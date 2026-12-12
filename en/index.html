@@ -188,7 +188,7 @@
             </h1>
             
             <!-- 2º: Foto (Mobile only) -->
-            <div class="order-2 md:hidden flex justify-center items-center lg:hidden mb-16">
+            <div class="hero-mobile-photo order-2 md:hidden flex justify-center items-center lg:hidden mb-16">
               <div class="hero-image-wrapper hero-photo-pending">
                 <span class="fog-layer" aria-hidden="true"></span>
                 <span class="fog-layer-2" aria-hidden="true"></span>
@@ -588,77 +588,96 @@
 
         <div class="grid md:grid-cols-3 gap-8">
 
-          <!-- IA & Automacao -->
+          <!-- IA aplicada e agentes -->
           <div class="glass-card rounded-2xl p-8 bg-red-500/5 dark:bg-red-500/10 border border-red-500/10 dark:border-red-500/20">
             <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center">
+              <div class="w-10 h-10 bg-gradient-to-br from-red-500 to-red-600 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" /></svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.applied.title">Applied AI & agents</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> Tool calling
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> MCP
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.applied.prompt">Prompt engineering</span>
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.llmapis">LLM API integration</span>
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.applied.sse">Response streaming (SSE)</span>
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.applied.injection">Prompt injection protection</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Avaliacao e observabilidade -->
+          <div class="glass-card rounded-2xl p-8 bg-purple-500/5 dark:bg-purple-500/10 border border-purple-500/10 dark:border-purple-500/20">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                 </svg>
               </div>
-              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.ai.title">Avaliação & Observabilidade</h3>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.ai.title">Evaluation & observability</h3>
             </div>
             <ul class="space-y-3">
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.ai.eval">Avaliação de agentes (evals)</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> Evals
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.ai.datasets">Datasets de avaliação</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> <span data-i18n="skills.ai.datasets">Evaluation datasets</span>
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.ai.monitor">Monitoramento de agentes</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> Langfuse
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.ai.toolcalling">Tool calling</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> LangSmith
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.llmapis">Integração com APIs de LLM</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> New Relic
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span> <span data-i18n="skills.engprompt">Engenharia de Prompt</span>
+                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> Metabase
               </li>
             </ul>
           </div>
 
-          <!-- Back-End -->
-          <div class="glass-card rounded-2xl p-8 bg-purple-500/5 dark:bg-purple-500/10 border border-purple-500/10 dark:border-purple-500/20">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.backend.title">Back-End</h3>
-            </div>
-            <ul class="space-y-3">
-              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> Python
-              </li>
-              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> FastAPI
-              </li>
-              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> PostgreSQL
-              </li>
-              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span> JWT
-              </li>
-            </ul>
-          </div>
-
-          <!-- Fullstack -->
+          <!-- Fullstack e mobile -->
           <div class="glass-card rounded-2xl p-8 bg-cyan-500/5 dark:bg-cyan-500/10 border border-cyan-500/10 dark:border-cyan-500/20">
             <div class="flex items-center gap-3 mb-6">
-              <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
+              <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.fullstack.title">Fullstack</h3>
+              <h3 class="text-xl font-bold text-gray-800 dark:text-white" data-i18n="skills.fullstack.title">Fullstack & mobile</h3>
             </div>
             <ul class="space-y-3">
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
-                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> JavaScript
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> Python
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> FastAPI
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> PostgreSQL
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> WebSocket
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> JWT
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> Docker
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
                 <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> TypeScript
@@ -667,7 +686,16 @@
                 <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> React
               </li>
               <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> Next.js
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
                 <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> Tailwind
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> React Native (Expo)
+              </li>
+              <li class="flex items-center gap-3 text-gray-700 dark:text-gray-200 font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span> Three.js
               </li>
             </ul>
           </div>
