@@ -428,8 +428,8 @@ initMobileMenu();
     const cards = Array.from(document.querySelectorAll('[data-project-card]'));
 
     const collapseAllCards = () => {
-      // Desktop: cards abertos por padrão. Mobile: fechados por padrão.
-      const collapseOnLoad = window.matchMedia('(max-width: 767px)').matches;
+      // Cards fechados por padrão em todas as telas; os detalhes abrem pelo botão.
+      const collapseOnLoad = true;
       cards.forEach((card) => {
         const toggleButton = card.querySelector('[data-project-toggle]');
 
