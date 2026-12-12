@@ -1286,49 +1286,21 @@ body:not(.dark) .fog-layer-2 {
   }
 }
 
+/* Desktop: personagem dentro de um "ovo" (arredondado em cima, fechando
+   embaixo) com fade suave nas bordas, que disfarça o braço cortado do aceno.
+   Sem cartão/retângulo. Mobile mantém o fade lateral/inferior acima. */
 .hero-character-card {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .hero-character-card {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: 36px;
-    opacity: 0;
-    transform: scale(0.985);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    pointer-events: none;
-  }
-
-  html:not(.dark) .hero-character-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 240, 240, 0.38) 55%, rgba(254, 226, 226, 0.5) 100%);
-    border: 1px solid rgba(220, 38, 38, 0.14);
-    box-shadow: 0 24px 60px -28px rgba(127, 29, 29, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  }
-
-  .dark .hero-character-card {
-    background: linear-gradient(180deg, rgba(15, 15, 18, 0.55) 0%, rgba(40, 12, 14, 0.5) 60%, rgba(90, 18, 20, 0.45) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
-
-  .profile-toggle.active .hero-character-card {
-    opacity: 1;
-    transform: scale(1);
-  }
-
   .profile-toggle img.profile-image.animated,
   .profile-toggle .hero-character {
-    border-radius: 36px;
-    overflow: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-character-card {
-    transition: none;
+    -webkit-mask-image: url("/assets/images/profile/interactive/egg-mask.png");
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-image: url("/assets/images/profile/interactive/egg-mask.png");
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
   }
 }
