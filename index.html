@@ -327,6 +327,9 @@
               <span data-i18n="sobre.desc2">Curso Ciência da Computação na UNIFESO.</span>
             </p>
             <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
+              <span data-i18n="sobre.atenaai">O AtenaAI, plataforma educacional de IA com o propósito de "ensinar, não substituir", foi o projeto que me levou para a área de IA.</span>
+            </p>
+            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
               <span data-i18n="sobre.desc3">Antes da tecnologia, fui agente de saúde, em um trabalho que chegou ao G20.</span>
             </p>
           </div>
@@ -355,7 +358,7 @@
             <div class="project-card-content p-5 flex flex-col flex-1">
               <div class="project-card-header flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
                 <h3 class="min-w-0 flex-1 text-xl md:text-2xl font-bold leading-tight">
-                  <a href="https://startupi.com.br/monest-apresenta-ia-que-negocia-dividas/" target="_blank" rel="noopener noreferrer" class="block text-slate-900 dark:text-red-300 hover:text-red-500 dark:hover:text-red-200 transition-colors" data-i18n="projetos.monest.title">Prompt Engineer Pleno — Monest</a>
+                  <a href="https://startupi.com.br/monest-apresenta-ia-que-negocia-dividas/" target="_blank" rel="noopener noreferrer" class="block text-slate-900 dark:text-red-300 hover:text-red-500 dark:hover:text-red-200 transition-colors" data-i18n="projetos.monest.title">Prompt Engineer — Monest</a>
                   <span class="mt-1 block text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="projetos.monest.periodo">03/2026 – atual</span>
                 </h3>
                 <button type="button" data-project-toggle aria-expanded="true" aria-controls="monest-body" aria-label="Fechar detalhes" class="project-card-toggle w-10 h-10 shrink-0 rounded-full border border-slate-300/80 dark:border-slate-700 bg-white/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:shadow-md hover:border-red-400 dark:hover:border-red-500 transition-all">
@@ -363,10 +366,13 @@
                 </button>
               </div>
               <div id="monest-body" class="project-card-body">
-                <div class="pt-5 space-y-3">
+                <p class="pt-4 text-sm font-semibold italic text-slate-800 dark:text-slate-100" data-i18n="projetos.monest.nivel.junior">Júnior (03/2026 – 12/2026)</p>
+                <div class="pt-2 space-y-3">
                   <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.monest.problema">Agentes conversacionais em produção falham de formas que as métricas de volume não mostram, e um erro numa ferramenta pode se repetir milhares de vezes por mês.</span></p>
                   <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.monest.abordagem">Alertas por conversa, em vez de por volume. Correção da causa raiz de uma ferramenta crítica e guard preventivo nos prompts de pós-atendimento. Migração dos fluxos para ferramentas encadeadas, com skill de migração, validação em CI e capacitação do time. Alerta no New Relic para um erro de fila que antes falhava em silêncio, servidor MCP para um laboratório interno de avaliação e relatório diário automatizado.</span></p>
                   <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.monest.resultado">74% das falhas antes invisíveis passaram a ser detectadas, com ruído de alertas 74% menor. Falha de uma ferramenta crítica: de 4,75% para cerca de 1% (cerca de 16 mil chamadas por mês). Participação do pós-atendimento nos alertas: de 28% para 4%. 58 fluxos migrados, cerca de um terço por mim, com 15 pessoas contribuindo. Transformei em alerta no New Relic um erro de fila que antes falhava em silêncio: o alerta revelou 356 falhas em 30 dias que antes eram invisíveis.</span></p>
+                  <p class="text-sm font-semibold italic text-slate-800 dark:text-slate-100 pt-1" data-i18n="projetos.monest.nivel.pleno">Pleno (desde 12/2026)</p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.monest.pleno.desc">Promovido a Pleno em dezembro de 2026.</p>
                   <div class="flex flex-wrap gap-2 mt-4 pt-2">
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">Agentes de IA</span>
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">Tool calling</span>
@@ -397,9 +403,9 @@
               </div>
               <div id="atenaai-body" class="project-card-body">
                 <div class="pt-5 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.atenaai.problema">Estudantes usam IA para receber respostas prontas, e professores não têm visibilidade nem controle sobre esse uso.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.atenaai.abordagem">Assistente com LLM (FastAPI + Next.js + PostgreSQL) com perfil do aluno, memória por resumo, streaming, salas de aula, relatórios pedagógicos e proteção contra prompt injection. CI com testes de segurança.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.atenaai.resultado">Produto no ar em atenaai.savioemmanuel.com.br, com CI e testes de segurança.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.atenaai.problema">Como usar IA generativa no ambiente acadêmico sem comprometer o aprendizado real.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.atenaai.abordagem">Plataforma educacional de IA com o propósito de "ensinar, não substituir": mentoria por IA personalizada pelo perfil do aluno, streaming token a token (SSE), chat de sala em tempo real (WebSocket) com @atenaai, memória por resumos automáticos de conversas longas e relatórios pedagógicos gerados por IA. Proteção contra prompt injection, JWT com versionamento de token, CSRF e rate limiting. Next.js, React e TypeScript; Python, FastAPI e PostgreSQL, com Docker.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.atenaai.resultado">Em beta, em desenvolvimento. O AtenaAI foi o projeto que me levou para a área de IA.</span></p>
                   <div class="flex flex-wrap gap-2 mt-4 pt-2">
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">Python</span>
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">FastAPI</span>
