@@ -1,7 +1,7 @@
 // src/js/translate.js
 // Sistema simples de tradução manual PT/EN
 
-import { applyLocalizedSeo, getLanguageFromPath, getPageKey } from './seo.js';
+import { applyLocalizedSeo, getLanguageFromPath, getPageKey, PAGE_ROUTES } from './seo.js';
 
 const translations = {
   pt: {
@@ -43,11 +43,11 @@ const translations = {
     'menu.contato': 'Contato',
     'hero.hello': 'OLÁ',
     'hero.name': 'Olá, eu sou ',
-    'hero.profession': 'Engenharia de IA Aplicada | Confiabilidade e avaliação de agentes em produção',
+    'hero.profession': 'Engenharia de IA aplicada | Agentes de IA em produção',
     'hero.downloadcv': 'BAIXAR CV',
     'btn.curriculo': 'VER CURRÍCULO',
-    'hero.sobre': 'Construo e avalio agentes de IA que atendem conversas reais. Meu trabalho é garantir que o agente chame as ferramentas certas, detectar quando ele erra e medir se a correção funcionou.',
-    'hero.disponivel': 'Engenharia de IA aplicada na Monest',
+    'hero.sobre': 'Na Monest, construo e avalio agentes de IA em produção: tool calling, evals e observabilidade. Também sou criador do AtenaAI, plataforma educacional em que a IA ensina em vez de substituir.',
+    'hero.disponivel': 'Prompt Engineer na Monest',
     'hero.verprojetos': 'VER PROJETOS',
     'projetos.monest.nivel.junior': 'Júnior (03/2026 – 12/2026)',
     'projetos.monest.nivel.pleno': 'Pleno (desde 12/2026)',
@@ -76,7 +76,6 @@ const translations = {
     'sobre.desc': 'Trabalho com engenharia de IA aplicada na Monest, com agentes de IA conversacionais em produção. Meu foco é confiabilidade: avaliar o comportamento dos agentes, detectar falhas que passam despercebidas e medir o efeito das correções. Trabalho com tool calling, evals, observabilidade e datasets de avaliação.',
     'sobre.desc2': 'Curso Ciência da Computação na UNIFESO.',
     'sobre.atenaai': 'O AtenaAI, plataforma educacional de IA com o propósito de "ensinar, não substituir", foi o projeto que me levou para a área de IA.',
-    'sobre.desc3': 'Antes da tecnologia, fui agente de saúde, em um trabalho que chegou ao G20.',
     'skills.titulo': 'Stack Técnica',
     'skills.iadados': 'IA & Automação',
     'skills.ai.title': 'Avaliação & Observabilidade',
@@ -185,11 +184,11 @@ const translations = {
     'menu.contato': 'Contact',
     'hero.hello': 'HELLO',
     'hero.name': 'I\'m ',
-    'hero.profession': 'Applied AI Engineering | Reliability & evaluation of production AI agents',
+    'hero.profession': 'Applied AI Engineering | AI agents in production',
     'hero.downloadcv': 'DOWNLOAD CV',
     'btn.curriculo': 'SEE RESUME',
-    'hero.sobre': 'I build and evaluate AI agents that handle real conversations. My work is making sure the agent calls the right tools, detecting when it fails, and measuring whether the fix worked.',
-    'hero.disponivel': 'Applied AI engineering at Monest',
+    'hero.sobre': 'At Monest, I build and evaluate AI agents in production: tool calling, evals and observability. I also created AtenaAI, an educational platform where AI teaches instead of replacing.',
+    'hero.disponivel': 'Prompt Engineer at Monest',
     'hero.verprojetos': 'VIEW PROJECTS',
     'projetos.monest.nivel.junior': 'Junior (03/2026 – 12/2026)',
     'projetos.monest.nivel.pleno': 'Mid-level (since 12/2026)',
@@ -218,7 +217,6 @@ const translations = {
     'sobre.desc': 'I work in applied AI engineering at Monest, on conversational AI agents in production. My focus is reliability: evaluating agent behavior, detecting failures that go unnoticed, and measuring whether a fix worked. I work with tool calling, evals, observability and evaluation datasets.',
     'sobre.desc2': 'I am studying Computer Science at UNIFESO.',
     'sobre.atenaai': 'AtenaAI, an educational AI platform with the purpose of "teaching, not replacing", was the project that brought me into the AI field.',
-    'sobre.desc3': 'Before tech, I worked as a community health agent, work that reached the G20.',
     'skills.titulo': 'Tech Stack',
     'skills.iadados': 'AI & Automation',
     'skills.ai.title': 'Evaluation & Observability',
@@ -301,10 +299,72 @@ window.translatePage = translatePage;
 // Expor translations globalmente para uso em outros scripts
 window.translations = translations;
 
+// Preferência de idioma escolhida pelo visitante (persiste entre recarregamentos)
+const LANG_STORAGE_KEY = 'site-lang';
+
+function readStoredLang() {
+  try {
+    const v = localStorage.getItem(LANG_STORAGE_KEY);
+    return v === 'en' || v === 'pt' ? v : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function storeLang(lang) {
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, lang);
+  } catch (e) {
+    // armazenamento indisponível: a URL continua definindo o idioma
+  }
+}
+
+function isEnglishPath() {
+  const path = window.location.pathname.toLowerCase();
+  return path === '/en' || path.startsWith('/en/');
+}
+
+// Link do currículo conforme o idioma: PT -> Curriculo.pdf, EN -> Resume_Savio_Emmanuel.pdf
+function updateCvLinks(lang) {
+  const file = lang === 'en' ? 'Resume_Savio_Emmanuel.pdf' : 'Curriculo.pdf';
+  document.querySelectorAll('a[data-cv-link]').forEach(a => {
+    a.setAttribute('href', '/assets/' + file);
+    a.setAttribute('download', file);
+  });
+}
+
+function setupLanguageSwitch() {
+  document.querySelectorAll('[data-lang-choice]').forEach(a => {
+    const choice = a.getAttribute('data-lang-choice');
+    const active = choice === currentLang;
+    a.setAttribute('aria-current', active ? 'true' : 'false');
+    a.classList.toggle('text-red-600', active);
+    a.classList.toggle('underline', active);
+    a.addEventListener('click', () => storeLang(choice));
+  });
+}
+
 // Função para aplicar tradução e mostrar página
 function initTranslation() {
-  const lang = getLanguageFromPath('pt');
-  translatePage(lang);
+  const pathLang = getLanguageFromPath('pt');
+  const stored = readStoredLang();
+  const routes = PAGE_ROUTES[getPageKey()] || PAGE_ROUTES.portfolio;
+
+  if (isEnglishPath()) {
+    // Uma URL em inglês (/en/...) é sempre inglês e passa a ser a preferência
+    storeLang('en');
+  } else if (stored === 'en') {
+    // Visitante escolheu inglês antes: volta para a versão em inglês
+    window.location.replace(routes.en + window.location.search + window.location.hash);
+    return;
+  } else if (stored === null) {
+    // Primeira visita: português por padrão
+    storeLang('pt');
+  }
+
+  translatePage(pathLang);
+  updateCvLinks(pathLang);
+  setupLanguageSwitch();
   // Mostra a página após tradução ser aplicada
   document.documentElement.style.visibility = 'visible';
   document.documentElement.style.opacity = '1';

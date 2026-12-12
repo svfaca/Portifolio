@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <base href="/">
   <meta name="description" content="Applied AI engineering at Monest. I build and evaluate production AI agents with tool calling, evals and observability.">
   <meta name="keywords" content="applied ai engineering, ai agents, evals, tool calling, observability, llm, python">
   <meta name="author" content="Sávio Emmanuel">
@@ -28,7 +27,7 @@
   <title>Sávio Emmanuel | Applied AI Engineering: agent evaluation and reliability</title>
   
   <!-- Favicon padrão .ico -->
-  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -69,6 +68,12 @@
             <a href="#skills" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.skills">Skills</a>
             <a href="#certificacoes" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.certificacoes">Certificações</a>
             <a href="#contato" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.contato">Contato</a>
+            <!-- Idioma -->
+            <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+              <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 hover:text-red-600 transition-colors">PT</a>
+              <span class="text-slate-400" aria-hidden="true">|</span>
+              <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 hover:text-red-600 transition-colors">EN</a>
+            </div>
             <!-- Toggle Tema -->
             <button id="theme-toggle" class="text-orange-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-600 transition-colors" aria-label="Toggle tema">
               <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -96,6 +101,14 @@
           <!-- Logo -->
           <div class="flex items-center gap-2">
             <a href="#top" class="text-base font-bold gradient-text font-mono cursor-pointer hover:scale-110 transition-transform">&lt;/&gt;</a>
+          </div>
+          <!-- Idioma (mobile) -->
+          <div class="md:hidden flex items-center gap-3 ml-auto mr-3">
+            <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+              <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
+              <span class="text-slate-400" aria-hidden="true">|</span>
+              <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
+            </div>
           </div>
           <!-- Menu Mobile: Hambúrguer -->
           <div class="md:hidden flex items-center">
@@ -144,6 +157,11 @@
         ✕
       </button>
     </div>
+    <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+      <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
+      <span class="text-slate-400" aria-hidden="true">|</span>
+      <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
+    </div>
 
     <a href="#sobre" class="text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-red-600" data-i18n="menu.sobre">Sobre</a>
     <a href="#projetos" class="text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-red-600" data-i18n="menu.projetos">Projetos</a>
@@ -175,7 +193,7 @@
                 <span class="fog-layer-2" aria-hidden="true"></span>
                 <div class="profile-toggle">
 
-    <img src="assets/images/profile/pic.avif"
+    <img src="/assets/images/profile/pic.avif"
        alt="Sávio Emmanuel"
                 loading="eager"
                 decoding="async"
@@ -184,7 +202,7 @@
       height="1419"
        class="profile-image base">
 
-    <img src="assets/images/profile/pic-animated.avif"
+    <img src="/assets/images/profile/pic-animated.avif"
        alt="Sávio Emmanuel versão animada"
                 loading="eager"
                 decoding="async"
@@ -215,20 +233,20 @@
             </div>
             
             <!-- 4º: Profissão (Mobile) / 2º: Desktop -->
-            <p class="hero-mobile-reveal-item order-4 md:order-2 text-xl md:text-2xl text-gray-600 dark:text-slate-300 font-semibold mb-2 text-center md:text-left" data-i18n="hero.profession">Engenharia de IA Aplicada | Confiabilidade e avaliação de agentes em produção</p>
+            <p class="hero-mobile-reveal-item order-4 md:order-2 text-xl md:text-2xl text-gray-600 dark:text-slate-300 font-semibold mb-2 text-center md:text-left" data-i18n="hero.profession">Engenharia de IA aplicada | Agentes de IA em produção</p>
             
             <!-- 5º: Sobre (Mobile) / 3º: Desktop -->
-            <p id="hero-sobre" class="hero-mobile-reveal-item order-5 md:order-3 text-gray-700 dark:text-slate-50 text-lg mb-2 leading-relaxed max-w-md text-center md:text-left" data-i18n="hero.sobre">Construo e avalio agentes de IA que atendem conversas reais. Meu trabalho é garantir que o agente chame as ferramentas certas, detectar quando ele erra e medir se a correção funcionou.</p>
+            <p id="hero-sobre" class="hero-mobile-reveal-item order-5 md:order-3 text-gray-700 dark:text-slate-50 text-lg mb-2 leading-relaxed max-w-md text-center md:text-left" data-i18n="hero.sobre">Na Monest, construo e avalio agentes de IA em produção: tool calling, evals e observabilidade. Também sou criador do AtenaAI, plataforma educacional em que a IA ensina em vez de substituir.</p>
             
             <!-- 6º: Disponível (Mobile) / 4º: Desktop -->
-            <p class="hero-mobile-reveal-item order-6 md:order-4 text-sm text-gray-500 dark:text-gray-400 mb-3 text-center md:text-left" data-i18n="hero.disponivel">Engenharia de IA aplicada na Monest</p>
+            <p class="hero-mobile-reveal-item order-6 md:order-4 text-sm text-gray-500 dark:text-gray-400 mb-3 text-center md:text-left" data-i18n="hero.disponivel">Prompt Engineer na Monest</p>
 
             <!-- 7º: Botão Currículo (Mobile) / 5º: Desktop -->
             <div class="hero-mobile-reveal-item order-7 md:order-5 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <a href="#projetos" class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-red-600 text-white rounded font-semibold hover:bg-red-700 transition-colors w-full sm:w-auto">
                 <span data-i18n="hero.verprojetos">VER PROJETOS</span>
               </a>
-              <a href="assets/Curriculo.pdf" download class="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-red-600 text-red-600 dark:text-red-400 dark:border-red-400 rounded font-semibold hover:bg-red-600 hover:text-white transition-colors w-full sm:w-auto">
+              <a href="/assets/Resume_Savio_Emmanuel.pdf" download="Resume_Savio_Emmanuel.pdf" data-cv-link class="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-red-600 text-red-600 dark:text-red-400 dark:border-red-400 rounded font-semibold hover:bg-red-600 hover:text-white transition-colors w-full sm:w-auto">
                 <span data-i18n="hero.downloadcv">BAIXAR CV</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               </a>
@@ -242,7 +260,7 @@
               <span class="fog-layer-2" aria-hidden="true"></span>
               <div class="profile-toggle">
 
-  <img src="assets/images/profile/pic.avif"
+  <img src="/assets/images/profile/pic.avif"
        alt="Sávio Emmanuel"
     loading="eager"
     decoding="async"
@@ -251,7 +269,7 @@
     height="1419"
        class="profile-image base">
 
-  <img src="assets/images/profile/pic-animated.avif"
+  <img src="/assets/images/profile/pic-animated.avif"
        alt="Sávio Emmanuel versão animada"
     loading="eager"
     decoding="async"
@@ -330,9 +348,6 @@
             <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
               <span data-i18n="sobre.atenaai">O AtenaAI, plataforma educacional de IA com o propósito de "ensinar, não substituir", foi o projeto que me levou para a área de IA.</span>
             </p>
-            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
-              <span data-i18n="sobre.desc3">Antes da tecnologia, fui agente de saúde, em um trabalho que chegou ao G20.</span>
-            </p>
           </div>
         </div>
       </div>
@@ -352,7 +367,7 @@
             <div class="h-36 md:h-44 flex items-center justify-center bg-transparent">
               <a href="https://startupi.com.br/monest-apresenta-ia-que-negocia-dividas/" target="_blank" rel="noopener noreferrer" aria-label="Abrir matéria da Monest" class="block">
                 <div class="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center" aria-hidden="true">
-                  <img src="assets/icons/logo_monest-cobrancas.png" alt="Logo Monest" class="w-full h-full object-contain p-1 md:p-0.5" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.15));">
+                  <img src="/assets/icons/logo_monest-cobrancas.png" alt="Logo Monest" class="w-full h-full object-contain p-1 md:p-0.5" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.15));">
                 </div>
               </a>
             </div>
@@ -388,14 +403,14 @@
           <!-- Projeto AtenaAI -->
           <article data-project-card class="project-card rounded-2xl overflow-hidden card-hover shadow-2xl w-full flex flex-col self-start" style="background: linear-gradient(180deg, #5b5fe8 0%, #4338ca 100%);">
             <div class="h-36 md:h-44 flex items-center justify-center bg-transparent">
-              <a href="AtenaAI/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir página da AtenaAI" class="block">
-                <img src="assets/icons/atenaai-logo.png" alt="Logo AtenaAI" class="w-24 h-24 md:w-32 md:h-32 object-contain" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.12));" aria-hidden="true">
+              <a href="/en/AtenaAI/" target="_blank" rel="noopener noreferrer" aria-label="Abrir página da AtenaAI" class="block">
+                <img src="/assets/icons/atenaai-logo.png" alt="Logo AtenaAI" class="w-24 h-24 md:w-32 md:h-32 object-contain" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.12));" aria-hidden="true">
               </a>
             </div>
             <div class="project-card-content p-5 flex flex-col flex-1">
               <div class="project-card-header flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
                 <h3 class="min-w-0 flex-1 text-xl md:text-2xl font-bold leading-tight">
-                  <a href="AtenaAI/index.html" target="_blank" rel="noopener noreferrer" class="block text-slate-900 dark:text-indigo-300 hover:text-indigo-500 dark:hover:text-indigo-200 transition-colors" data-i18n="projetos.atenaai.title">AtenaAI</a>
+                  <a href="/en/AtenaAI/" target="_blank" rel="noopener noreferrer" class="block text-slate-900 dark:text-indigo-300 hover:text-indigo-500 dark:hover:text-indigo-200 transition-colors" data-i18n="projetos.atenaai.title">AtenaAI</a>
                   <span class="mt-1 block text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="projetos.atenaai.periodo">12/2025 – atual</span>
                 </h3>
                 <button type="button" data-project-toggle aria-expanded="true" aria-controls="atenaai-body" aria-label="Fechar detalhes" class="project-card-toggle w-10 h-10 shrink-0 rounded-full border border-slate-300/80 dark:border-slate-700 bg-white/90 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition-all">

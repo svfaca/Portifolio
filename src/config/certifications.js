@@ -1,14 +1,14 @@
 // Mapeamento de Logos das Organizações
 export const organizationLogos = {
-  "Feso - Fundação Educacional Serra dos Órgãos": "assets/images/logos/feso.png",
-  "Pontifícia Universidade Católica do Rio de Janeiro": "assets/images/logos/pucrj.jpg",
-  "IE University": "assets/images/logos/ieuniversity.png",
-  "Senac RJ": "assets/images/logos/senac.png",
-  "EF SET": "assets/images/logos/efset.jpg",
-  "Fundação Bradesco": "assets/images/logos/fbradesco.jpg",
-  "Sebrae": "assets/images/logos/sebrae.jpg",
-  "Serviço de Atendimento Móvel de Urgência -- SAMU região serrana": "assets/images/logos/samu.png",
-  "Associação CAMP Teresópolis": "assets/images/logos/CAMP.png"
+  "Feso - Fundação Educacional Serra dos Órgãos": "/assets/images/logos/feso.png",
+  "Pontifícia Universidade Católica do Rio de Janeiro": "/assets/images/logos/pucrj.jpg",
+  "IE University": "/assets/images/logos/ieuniversity.png",
+  "Senac RJ": "/assets/images/logos/senac.png",
+  "EF SET": "/assets/images/logos/efset.jpg",
+  "Fundação Bradesco": "/assets/images/logos/fbradesco.jpg",
+  "Sebrae": "/assets/images/logos/sebrae.jpg",
+  "Serviço de Atendimento Móvel de Urgência -- SAMU região serrana": "/assets/images/logos/samu.png",
+  "Associação CAMP Teresópolis": "/assets/images/logos/CAMP.png"
 };
 
 // Configuração de Certificações

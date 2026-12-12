@@ -590,8 +590,8 @@ initProfileToggle() {
   });
 
   const preloadSources = [
-    'assets/images/profile/pic.avif',
-    'assets/images/profile/pic-animated.avif'
+    '/assets/images/profile/pic.avif',
+    '/assets/images/profile/pic-animated.avif'
   ];
 
   preloadSources.forEach((src) => {

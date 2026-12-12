@@ -139,7 +139,7 @@ export class CertificationsManager {
     if (isLink) {
       href = cert.url;
     } else if (isPDF) {
-      href = `assets/images/certificacoes/${cert.arquivo}`;
+      href = `/assets/images/certificacoes/${cert.arquivo}`;
     }
 
     const icon = this.getIconByCert(cert.nome);

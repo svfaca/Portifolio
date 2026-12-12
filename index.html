@@ -68,6 +68,12 @@
             <a href="#skills" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.skills">Skills</a>
             <a href="#certificacoes" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.certificacoes">Certificações</a>
             <a href="#contato" class="nav-link text-slate-600 hover:text-red-600 transition-colors text-base font-medium" data-i18n="menu.contato">Contato</a>
+            <!-- Idioma -->
+            <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+              <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 hover:text-red-600 transition-colors">PT</a>
+              <span class="text-slate-400" aria-hidden="true">|</span>
+              <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 hover:text-red-600 transition-colors">EN</a>
+            </div>
             <!-- Toggle Tema -->
             <button id="theme-toggle" class="text-orange-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-600 transition-colors" aria-label="Toggle tema">
               <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -95,6 +101,14 @@
           <!-- Logo -->
           <div class="flex items-center gap-2">
             <a href="#top" class="text-base font-bold gradient-text font-mono cursor-pointer hover:scale-110 transition-transform">&lt;/&gt;</a>
+          </div>
+          <!-- Idioma (mobile) -->
+          <div class="md:hidden flex items-center gap-3 ml-auto mr-3">
+            <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+              <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
+              <span class="text-slate-400" aria-hidden="true">|</span>
+              <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
+            </div>
           </div>
           <!-- Menu Mobile: Hambúrguer -->
           <div class="md:hidden flex items-center">
@@ -142,6 +156,11 @@
       <button id="close-mobile-menu" class="text-slate-600 dark:text-slate-300 hover:text-red-600 text-2xl">
         ✕
       </button>
+    </div>
+    <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Idioma / Language" data-lang-switch>
+      <a href="/" data-lang-choice="pt" hreflang="pt-BR" lang="pt-BR" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">PT</a>
+      <span class="text-slate-400" aria-hidden="true">|</span>
+      <a href="/en/" data-lang-choice="en" hreflang="en" lang="en" class="px-1 text-slate-600 dark:text-slate-200 hover:text-red-600 transition-colors">EN</a>
     </div>
 
     <a href="#sobre" class="text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-red-600" data-i18n="menu.sobre">Sobre</a>
@@ -214,20 +233,20 @@
             </div>
             
             <!-- 4º: Profissão (Mobile) / 2º: Desktop -->
-            <p class="hero-mobile-reveal-item order-4 md:order-2 text-xl md:text-2xl text-gray-600 dark:text-slate-300 font-semibold mb-2 text-center md:text-left" data-i18n="hero.profession">Engenharia de IA Aplicada | Confiabilidade e avaliação de agentes em produção</p>
+            <p class="hero-mobile-reveal-item order-4 md:order-2 text-xl md:text-2xl text-gray-600 dark:text-slate-300 font-semibold mb-2 text-center md:text-left" data-i18n="hero.profession">Engenharia de IA aplicada | Agentes de IA em produção</p>
             
             <!-- 5º: Sobre (Mobile) / 3º: Desktop -->
-            <p id="hero-sobre" class="hero-mobile-reveal-item order-5 md:order-3 text-gray-700 dark:text-slate-50 text-lg mb-2 leading-relaxed max-w-md text-center md:text-left" data-i18n="hero.sobre">Construo e avalio agentes de IA que atendem conversas reais. Meu trabalho é garantir que o agente chame as ferramentas certas, detectar quando ele erra e medir se a correção funcionou.</p>
+            <p id="hero-sobre" class="hero-mobile-reveal-item order-5 md:order-3 text-gray-700 dark:text-slate-50 text-lg mb-2 leading-relaxed max-w-md text-center md:text-left" data-i18n="hero.sobre">Na Monest, construo e avalio agentes de IA em produção: tool calling, evals e observabilidade. Também sou criador do AtenaAI, plataforma educacional em que a IA ensina em vez de substituir.</p>
             
             <!-- 6º: Disponível (Mobile) / 4º: Desktop -->
-            <p class="hero-mobile-reveal-item order-6 md:order-4 text-sm text-gray-500 dark:text-gray-400 mb-3 text-center md:text-left" data-i18n="hero.disponivel">Engenharia de IA aplicada na Monest</p>
+            <p class="hero-mobile-reveal-item order-6 md:order-4 text-sm text-gray-500 dark:text-gray-400 mb-3 text-center md:text-left" data-i18n="hero.disponivel">Prompt Engineer na Monest</p>
 
             <!-- 7º: Botão Currículo (Mobile) / 5º: Desktop -->
             <div class="hero-mobile-reveal-item order-7 md:order-5 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <a href="#projetos" class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-red-600 text-white rounded font-semibold hover:bg-red-700 transition-colors w-full sm:w-auto">
                 <span data-i18n="hero.verprojetos">VER PROJETOS</span>
               </a>
-              <a href="assets/Curriculo.pdf" download class="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-red-600 text-red-600 dark:text-red-400 dark:border-red-400 rounded font-semibold hover:bg-red-600 hover:text-white transition-colors w-full sm:w-auto">
+              <a href="assets/Curriculo.pdf" download="Curriculo.pdf" data-cv-link class="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-red-600 text-red-600 dark:text-red-400 dark:border-red-400 rounded font-semibold hover:bg-red-600 hover:text-white transition-colors w-full sm:w-auto">
                 <span data-i18n="hero.downloadcv">BAIXAR CV</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
               </a>
@@ -328,9 +347,6 @@
             </p>
             <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
               <span data-i18n="sobre.atenaai">O AtenaAI, plataforma educacional de IA com o propósito de "ensinar, não substituir", foi o projeto que me levou para a área de IA.</span>
-            </p>
-            <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed text-center mt-4">
-              <span data-i18n="sobre.desc3">Antes da tecnologia, fui agente de saúde, em um trabalho que chegou ao G20.</span>
             </p>
           </div>
         </div>
