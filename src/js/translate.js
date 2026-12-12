@@ -73,9 +73,11 @@ const translations = {
     'skills.ai.toolcalling': 'Tool calling',
     'sobre.titulo': 'Sobre Mim',
     'btn.conheca': 'CONHEÇA',
-    'sobre.desc': 'Trabalho com engenharia de IA aplicada na Monest, com agentes de IA conversacionais em produção. Meu foco é confiabilidade: avaliar o comportamento dos agentes, detectar falhas que passam despercebidas e medir o efeito das correções. Trabalho com tool calling, evals, observabilidade e datasets de avaliação.',
-    'sobre.desc2': 'Curso Ciência da Computação na UNIFESO.',
-    'sobre.atenaai': 'O AtenaAI, plataforma educacional de IA com o propósito de "ensinar, não substituir", foi o projeto que me levou para a área de IA.',
+    'sobre.desc': 'Engenharia de IA aplicada, com foco em agentes de IA para texto e voz em ambientes de produção.',
+    'sobre.monest': 'Na Monest, construo sistemas baseados em LLMs para operações de cobrança em escala, com agentes usados em milhões de interações. Entrei em março de 2026 como Prompt Engineer e fui evoluindo para a confiabilidade desses agentes: tool calling, datasets e evals, observabilidade com Langfuse e New Relic e on-call. Nesse caminho, reduzi a taxa de falha de uma ferramenta crítica de 4,75% para cerca de 1%, transformei em alerta um erro de fila que falhava em silêncio, revelando 356 falhas em 30 dias antes não detectadas, e ajudei a liderar a migração de 58 fluxos para tools encadeadas. Em dezembro de 2026, fui promovido.',
+    'sobre.atenaai': 'Também sou criador do AtenaAI, uma plataforma educacional desenvolvida com Python, FastAPI e Next.js, com o propósito de ensinar, não substituir: mentoria por IA personalizada pelo perfil do aluno, respostas em streaming, memória por resumo de conversas e proteção contra prompt injection. Foi o projeto que me trouxe para a área.',
+    'sobre.experiencia': 'Minha experiência combina desenvolvimento fullstack, integração de APIs e aplicações baseadas em IA, sempre com foco em resolver problemas reais e gerar impacto mensurável.',
+    'sobre.formacao': 'Atualmente curso o 6º período de Ciência da Computação no UNIFESO e concentro meus estudos e projetos em IA aplicada, agentes e engenharia de software.',
     'skills.titulo': 'Stack Técnica',
     'skills.iadados': 'IA & Automação',
     'skills.ai.title': 'Avaliação & Observabilidade',
@@ -214,9 +216,11 @@ const translations = {
     'skills.ai.toolcalling': 'Tool calling',
     'sobre.titulo': 'About Me',
     'btn.conheca': 'GET TO KNOW',
-    'sobre.desc': 'I work in applied AI engineering at Monest, on conversational AI agents in production. My focus is reliability: evaluating agent behavior, detecting failures that go unnoticed, and measuring whether a fix worked. I work with tool calling, evals, observability and evaluation datasets.',
-    'sobre.desc2': 'I am studying Computer Science at UNIFESO.',
-    'sobre.atenaai': 'AtenaAI, an educational AI platform with the purpose of "teaching, not replacing", was the project that brought me into the AI field.',
+    'sobre.desc': 'Applied AI engineering, focused on AI agents for text and voice in production environments.',
+    'sobre.monest': 'At Monest, I build LLM-based systems for collections operations at scale, with agents used in millions of interactions. I joined in March 2026 as a Prompt Engineer and have since moved toward the reliability of these agents: tool calling, datasets and evals, observability with Langfuse and New Relic, and on-call. Along the way, I reduced the failure rate of a critical tool from 4.75% to about 1%, turned a queue error that used to fail silently into an alert, surfacing 356 previously undetected failures in 30 days, and helped lead the migration of 58 flows to chained tools. In December 2026, I was promoted.',
+    'sobre.atenaai': 'I am also the creator of AtenaAI, an educational platform built with Python, FastAPI and Next.js, with the purpose of teaching, not replacing: AI mentoring personalized to each student\'s profile, streaming responses, memory through conversation summaries, and prompt-injection protection. It was the project that brought me into the field.',
+    'sobre.experiencia': 'My experience combines fullstack development, API integration and AI-based applications, always focused on solving real problems and delivering measurable impact.',
+    'sobre.formacao': 'I am currently in the 6th semester of Computer Science at UNIFESO, and I focus my studies and projects on applied AI, agents and software engineering.',
     'skills.titulo': 'Tech Stack',
     'skills.iadados': 'AI & Automation',
     'skills.ai.title': 'Evaluation & Observability',
@@ -319,6 +323,23 @@ function storeLang(lang) {
   }
 }
 
+function isPortfolioRoot() {
+  const path = window.location.pathname.toLowerCase();
+  return path === '/' || path === '/index.html';
+}
+
+// Idioma do navegador: português se o primeiro idioma preferido começa com "pt"
+function detectBrowserLang() {
+  const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+  const first = String(prefs[0] || '').toLowerCase();
+  return first.startsWith('pt') ? 'pt' : 'en';
+}
+
+// Robôs de busca e pré-visualizações de link não são redirecionados pela detecção
+function isCrawler() {
+  return /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview/i.test(navigator.userAgent || '');
+}
+
 function isEnglishPath() {
   const path = window.location.pathname.toLowerCase();
   return path === '/en' || path.startsWith('/en/');
@@ -357,8 +378,16 @@ function initTranslation() {
     // Visitante escolheu inglês antes: volta para a versão em inglês
     window.location.replace(routes.en + window.location.search + window.location.hash);
     return;
-  } else if (stored === null) {
-    // Primeira visita: português por padrão
+  } else if (stored === 'pt') {
+    // Escolha salva em português: fica em português, mesmo com navegador em outro idioma
+  } else if (isPortfolioRoot() && !isCrawler() && detectBrowserLang() === 'en') {
+    // Primeira visita, sem escolha salva, navegador que não é português: versão em inglês.
+    // Não grava preferência aqui: /en/ grava "en" ao carregar. Só na raiz do portfólio,
+    // então /en/ nunca redireciona de volta e não há loop.
+    window.location.replace(routes.en + window.location.search + window.location.hash);
+    return;
+  } else {
+    // Primeira visita com navegador em português (ou robô de busca): português
     storeLang('pt');
   }
 
