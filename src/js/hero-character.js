@@ -15,7 +15,12 @@ const BLINK_MS = [38, 38, 50, 42, 48];
 const SCALE = 2;
 // Ciclo: real -> personagem com a próxima animação -> só olhos/piscadas -> real ...
 // Ciclo: aceno (novo, enquadramento largo) -> sorriso -> fogo -> código -> logos (assistentes de IA) -> repete
-const ANIMATIONS = ['greet', 'smile', 'fire', 'coding', 'logos'];
+// Ordem do ciclo: sempre começa na foto real; a 1ª animação é o aceno, a 2ª os assistentes de IA
+// (logos); depois sorteia entre sorriso, fogo e código, sem repetir a mesma duas vezes seguidas
+// (as três passam antes de repetir qualquer uma). Aceno e logos só aparecem na abertura.
+const OPENING = ['greet', 'logos'];
+const RANDOM_POOL = ['smile', 'fire', 'coding'];
+const ANIMATIONS = [...OPENING, ...RANDOM_POOL];
 // Clipes de enquadramento largo (laptop/cotovelos saem do quadro 695x1100):
 // ficam numa camada mais larga que a foto, sem máscara.
 const WIDE_CLIPS = new Set(['greet', 'fire', 'coding', 'logos']);
@@ -146,6 +151,8 @@ class HeroCharacter {
 
     this.toggle.addEventListener('profile-cycle-click', () => this.onUserClick());
     this.animIndex = 0;
+    this.randomSeq = [];
+    this.randomBag = [];
     this.schedule(FIRST_REAL_MS, () => this.showCharacter());
     document.addEventListener('visibilitychange', () => this.update());
     this.draw();
@@ -282,12 +289,35 @@ class HeroCharacter {
     });
   }
 
+  // Nome da animação na posição i do ciclo (abertura fixa; depois sorteio sem repetição seguida).
+  nameAt(i) {
+    if (i < OPENING.length) return OPENING[i];
+    const k = i - OPENING.length;
+    while (this.randomSeq.length <= k) this.extendRandom();
+    return this.randomSeq[k];
+  }
+
+  extendRandom() {
+    const last = this.randomSeq[this.randomSeq.length - 1];
+    if (!this.randomBag.length) {
+      const bag = RANDOM_POOL.slice();
+      for (let j = bag.length - 1; j > 0; j -= 1) {
+        const r = Math.floor(Math.random() * (j + 1));
+        [bag[j], bag[r]] = [bag[r], bag[j]];
+      }
+      // a primeira do novo sorteio nunca repete a última que passou
+      if (bag[0] === last) [bag[0], bag[1]] = [bag[1], bag[0]];
+      this.randomBag = bag;
+    }
+    this.randomSeq.push(this.randomBag.shift());
+  }
+
   async showCharacter() {
     const token = Symbol('cycle');
     this.cycleToken = token;
     await this.setActive(true);
     if (this.cycleToken !== token) return;
-    const name = ANIMATIONS[this.animIndex % ANIMATIONS.length];
+    const name = this.nameAt(this.animIndex);
     this.animIndex += 1;
     await this.playClip(name);
     if (this.cycleToken !== token) return;
@@ -477,7 +507,7 @@ class HeroCharacter {
     if (!this.clipsAllowed() || !this.active || !this.isShown()) return false;
     const v = this.getVideo(name);
     // prefetch do próximo clipe do ciclo (carregamento sob demanda)
-    const next = ANIMATIONS[this.animIndex % ANIMATIONS.length];
+    const next = this.nameAt(this.animIndex);
     this.getVideo(next);
     if (name === 'logos' || next === 'logos') this.ensureLogos();
     if (v.readyState < 3) {
