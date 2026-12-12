@@ -48,6 +48,7 @@
   <!-- Estilos Globais -->
   <link rel="stylesheet" href="../src/styles/main.css">
   
+  <noscript><style>.project-extra{display:flex !important;} #projects-more-wrap{display:none !important;}</style></noscript>
 </head>
 <body class="font-heading bg-slate-50 dark:bg-slate-950 text-gray-800 dark:text-gray-100 transition-colors" data-page="portfolio">
   <div id="app-wrapper" class="w-full gradient-bg">
@@ -379,6 +380,7 @@
             <div class="project-card-content p-5 flex flex-col flex-1">
               <div class="project-card-header flex items-center gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800/80">
                 <h3 class="min-w-0 flex-1 text-xl md:text-2xl font-bold leading-tight">
+                  <span class="mb-1.5 inline-block rounded-full bg-red-50 dark:bg-red-950/40 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-red-700 dark:text-red-300" data-i18n="projetos.monest.tipo">Experiência profissional</span>
                   <a href="https://startupi.com.br/monest-apresenta-ia-que-negocia-dividas/" target="_blank" rel="noopener noreferrer" class="block text-slate-900 dark:text-red-300 hover:text-red-500 dark:hover:text-red-200 transition-colors" data-i18n="projetos.monest.title">Prompt Engineer — Monest</a>
                   <span class="mt-1 block text-xs md:text-sm font-medium text-slate-500 dark:text-slate-400" data-i18n="projetos.monest.periodo">03/2026 – atual</span>
                 </h3>
@@ -389,9 +391,12 @@
               <div id="monest-body" class="project-card-body">
                 <p class="pt-4 text-sm font-semibold italic text-slate-800 dark:text-slate-100" data-i18n="projetos.monest.nivel.junior">Júnior (03/2026 – 12/2026)</p>
                 <div class="pt-2 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.monest.problema">Na Monest, os agentes conversacionais operam em escala de milhões de interações, onde a falha de uma ferramenta crítica ou um erro que acontece em silêncio pode se repetir sem aparecer nas métricas de volume. Manter esses agentes confiáveis em produção exige tool calling confiável, avaliação (evals) e observabilidade.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.monest.abordagem">Alertas por conversa, em vez de por volume. Correção da causa raiz de uma ferramenta crítica. No on-call e na observabilidade, identificação do padrão de alertas de pós-atendimento e, depois que validamos o guard preventivo, implementação em todos os agentes. Migração dos fluxos para ferramentas encadeadas, com skill de migração, validação em CI e capacitação do time. Alerta no New Relic para um erro de fila que antes falhava em silêncio, servidor MCP para um laboratório interno de avaliação e relatório diário automatizado.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.monest.resultado">74% das falhas antes invisíveis passaram a ser detectadas, com ruído de alertas 74% menor. Falha de uma ferramenta crítica: de 4,75% para cerca de 1% (cerca de 16 mil chamadas por mês). No on-call e na observabilidade, identifiquei o padrão de alertas de pós-atendimento e, depois que validamos o guard preventivo, implementei em todos os agentes: a participação desses alertas caiu de 28% para 4%. 58 fluxos migrados, cerca de um terço por mim, com 15 pessoas contribuindo. Transformei em alerta no New Relic um erro de fila que antes falhava em silêncio: o alerta revelou 356 falhas em 30 dias que antes eram invisíveis.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.monest.lead">Na Monest, construo e avalio agentes conversacionais de IA em produção, usados em milhões de interações: tool calling, datasets e evals, e observabilidade com Langfuse e New Relic.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-gray-200 marker:text-slate-400 dark:marker:text-slate-500">
+                    <li data-i18n="projetos.monest.h1">Investiguei e corrigi a causa raiz de falhas em uma ferramenta crítica do agente: a taxa de falha caiu de 4,75% para cerca de 1%.</li>
+                    <li data-i18n="projetos.monest.h2">Transformei em alerta no New Relic um erro de fila que falhava em silêncio, revelando 356 falhas em 30 dias.</li>
+                    <li data-i18n="projetos.monest.h3">Ajudei a liderar a migração para ferramentas encadeadas: 58 fluxos migrados, cerca de um terço por mim, com skill de migração, validação em CI e capacitação do time.</li>
+                  </ul>
                   <p class="text-sm font-semibold italic text-slate-800 dark:text-slate-100 pt-1" data-i18n="projetos.monest.nivel.pleno">Pleno (desde 12/2026)</p>
                   <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.monest.pleno.desc">Promovido a Pleno em dezembro de 2026.</p>
                   <div class="flex flex-wrap gap-2 mt-4 pt-2">
@@ -424,9 +429,12 @@
               </div>
               <div id="atenaai-body" class="project-card-body">
                 <div class="pt-5 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.atenaai.problema">Como usar IA generativa no ambiente acadêmico sem comprometer o aprendizado real.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.atenaai.abordagem">Plataforma educacional de IA com o propósito de "ensinar, não substituir": mentoria por IA personalizada pelo perfil do aluno, streaming token a token (SSE), chat de sala em tempo real (WebSocket) com @atenaai, memória por resumos automáticos de conversas longas e relatórios pedagógicos gerados por IA. Proteção contra prompt injection, JWT com versionamento de token, CSRF e rate limiting. Next.js, React e TypeScript; Python, FastAPI e PostgreSQL, com Docker.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.atenaai.resultado">Em beta, em desenvolvimento. O AtenaAI foi o projeto que me levou para a área de IA.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.atenaai.lead">Plataforma educacional de IA com o propósito de ensinar, não substituir. Sou o criador e a desenvolvo com Next.js, React e TypeScript no frontend e Python, FastAPI e PostgreSQL no backend, com Docker.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-gray-200 marker:text-slate-400 dark:marker:text-slate-500">
+                    <li data-i18n="projetos.atenaai.h1">Mentoria por IA personalizada pelo perfil do aluno, com respostas em streaming token a token (SSE).</li>
+                    <li data-i18n="projetos.atenaai.h2">Chat de sala em tempo real (WebSocket) com @atenaai, memória por resumos automáticos de conversas longas e relatórios pedagógicos gerados por IA.</li>
+                    <li data-i18n="projetos.atenaai.h3">Proteção contra prompt injection, JWT com versionamento de token, CSRF e rate limiting. Em beta; foi o projeto que me levou para a área de IA.</li>
+                  </ul>
                   <div class="flex flex-wrap gap-2 mt-4 pt-2">
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">Python</span>
                     <span class="projeto-tag px-3 py-1 rounded-full text-xs font-semibold">FastAPI</span>
@@ -460,9 +468,12 @@
               </div>
               <div id="explorer-body" class="project-card-body">
                 <div class="pt-5 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.explorer.problema">Faltava uma forma de representar em 3D, de maneira navegável, os pontos turísticos e notáveis de Teresópolis.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.explorer.abordagem">Mapa 3D interativo em Three.js, com Google Photorealistic 3D Tiles via Cesium ion, terreno Copernicus GLO-30 refinado pelas curvas de nível do IBGE, prédios e vias do OpenStreetMap e uma transformação UTM própria para alinhar tudo.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.explorer.resultado">Diferença horizontal de 1 a 4 m em relação à cena de referência. Cada dado mostra sua fonte, e o que é estimado aparece marcado como estimado. Funciona no celular. Em desenvolvimento.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.explorer.lead">Exploração 3D interativa de Teresópolis, com os pontos turísticos e notáveis da cidade. Construí um mapa 3D navegável em Three.js, com Google Photorealistic 3D Tiles via Cesium ion.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-gray-200 marker:text-slate-400 dark:marker:text-slate-500">
+                    <li data-i18n="projetos.explorer.h1">Terreno Copernicus GLO-30 refinado pelas curvas de nível do IBGE, prédios e vias do OpenStreetMap e uma transformação UTM própria para alinhar tudo.</li>
+                    <li data-i18n="projetos.explorer.h2">Diferença horizontal de 1 a 4 m em relação à cena de referência; cada dado mostra sua fonte, e o que é estimado aparece marcado como estimado.</li>
+                    <li data-i18n="projetos.explorer.h3">Funciona no celular. Em desenvolvimento.</li>
+                  </ul>
                   <div class="mt-3">
                     <a href="https://svfaca.github.io/teresopolis-explorer/" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-teal-700 dark:text-teal-300 hover:underline" data-i18n="projetos.explorer.link">Ver demo</a>
                   </div>
@@ -478,7 +489,7 @@
           </article>
 
           <!-- Projeto ProjectMatch -->
-          <article data-project-card class="project-card rounded-2xl overflow-hidden card-hover shadow-2xl w-full flex flex-col self-start" style="background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);">
+          <article data-project-card data-extra-project class="project-extra project-card rounded-2xl overflow-hidden card-hover shadow-2xl w-full flex-col self-start" style="background: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);">
             <div class="h-36 md:h-44 flex items-center justify-center bg-transparent">
               <a href="https://github.com/svfaca/projectmatch" target="_blank" rel="noopener noreferrer" aria-label="Abrir repositório do ProjectMatch" class="block">
                 <svg class="w-24 h-24 md:w-32 md:h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.12));" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M2.5 20c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5"></path><circle cx="16.5" cy="7" r="2.5"></circle><path d="M15 14.6c2.9-.6 6.5 1.6 6.5 5.4"></path><path d="M10.5 4.5l1.5-1.5 1.5 1.5"></path></svg>
@@ -496,9 +507,12 @@
               </div>
               <div id="projectmatch-body" class="project-card-body">
                 <div class="pt-5 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.projectmatch.problema">Criadores de projetos e desenvolvedores nem sempre encontram uns aos outros para tirar ideias do papel.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.projectmatch.abordagem">App web e mobile com Expo e React Native, login com Google via Firebase e escolha de papel (builder ou criador). As regras do Firestore controlam o acesso por papel e por dono em usuários, projetos e matches.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.projectmatch.resultado">Login, onboarding por papel e criação de projetos funcionando com o Firebase. O feed de projetos e os matches ainda usam dados de exemplo. Em desenvolvimento.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.projectmatch.lead">App que conecta criadores de projetos e desenvolvedores para construir projetos juntos. Desenvolvi a versão web e mobile com Expo e React Native, com login com Google via Firebase.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-gray-200 marker:text-slate-400 dark:marker:text-slate-500">
+                    <li data-i18n="projetos.projectmatch.h1">Onboarding com escolha de papel (builder ou criador) e telas próprias para cada papel.</li>
+                    <li data-i18n="projetos.projectmatch.h2">Regras do Firestore que controlam o acesso por papel e por dono em usuários, projetos e matches.</li>
+                    <li data-i18n="projetos.projectmatch.h3">Em desenvolvimento: o feed de projetos e os matches ainda usam dados de exemplo.</li>
+                  </ul>
                   <div class="mt-3 flex flex-wrap gap-4">
                     <a href="https://github.com/svfaca/projectmatch" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:underline" data-i18n="projetos.projectmatch.link"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Ver no GitHub</a>
                   </div>
@@ -514,7 +528,7 @@
           </article>
 
           <!-- Projeto TicketPrime -->
-          <article data-project-card class="project-card rounded-2xl overflow-hidden card-hover shadow-2xl w-full flex flex-col self-start" style="background: linear-gradient(180deg, #d97706 0%, #92400e 100%);">
+          <article data-project-card data-extra-project class="project-extra project-card rounded-2xl overflow-hidden card-hover shadow-2xl w-full flex-col self-start" style="background: linear-gradient(180deg, #d97706 0%, #92400e 100%);">
             <div class="h-36 md:h-44 flex items-center justify-center bg-transparent">
               <a href="https://ticketprime.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir demo do TicketPrime" class="block">
                 <svg class="w-24 h-24 md:w-32 md:h-32 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(255,255,255,0.12));" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"></path><path d="M14 6v2M14 11v2M14 16v2"></path></svg>
@@ -532,9 +546,12 @@
               </div>
               <div id="ticketprime-body" class="project-card-body">
                 <div class="pt-5 space-y-3">
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.problema">Problema:</strong> <span data-i18n="projetos.ticketprime.problema">Uma plataforma de venda de ingressos para eventos de nicho, como musicais, cinema, eventos diversos e viagens, feita em grupo com ASP.NET Core, PostgreSQL e JWT.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.abordagem">Abordagem:</strong> <span data-i18n="projetos.ticketprime.abordagem">Projeto em grupo. Trabalhei principalmente no frontend: o hero e o carrossel de eventos, a seção "Meus ingressos", o redirecionamento após o login por tipo de conta e as páginas por categoria. Também fiz ajustes na API, no banco e no deploy.</span></p>
-                  <p class="text-sm text-slate-600 dark:text-gray-200"><strong class="text-slate-900 dark:text-white" data-i18n="projetos.label.resultado">Resultado:</strong> <span data-i18n="projetos.ticketprime.resultado">Plataforma publicada, com frontend na Vercel e API no Railway.</span></p>
+                  <p class="text-sm text-slate-600 dark:text-gray-200" data-i18n="projetos.ticketprime.lead">Plataforma de ingressos para eventos de nicho, como musicais, cinema, eventos diversos e viagens, feita em grupo com ASP.NET Core, PostgreSQL e JWT.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-gray-200 marker:text-slate-400 dark:marker:text-slate-500">
+                    <li data-i18n="projetos.ticketprime.h1">No frontend, trabalhei no hero e no carrossel de eventos, na seção "Meus ingressos", no redirecionamento após o login por tipo de conta e nas páginas por categoria.</li>
+                    <li data-i18n="projetos.ticketprime.h2">Também fiz ajustes na API, no banco e no deploy.</li>
+                    <li data-i18n="projetos.ticketprime.h3">Publicada, com frontend na Vercel e API no Railway.</li>
+                  </ul>
                   <div class="mt-3 flex flex-wrap gap-4">
                     <a href="https://ticketprime.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:underline" data-i18n="projetos.ticketprime.link">Ver demo</a>
                     <a href="https://github.com/svfaca/DevsMentais-TicketPrime" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200 hover:underline" data-i18n="projetos.ticketprime.github"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> Ver no GitHub</a>
@@ -549,7 +566,13 @@
               </div>
             </div>
           </article>
+                <div class="mt-10 flex justify-center" id="projects-more-wrap">
+          <button type="button" id="projects-more-btn" aria-expanded="false" aria-controls="projects-grid" class="projects-more-btn inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-slate-600 bg-white/90 dark:bg-slate-900/80 px-6 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm hover:shadow-md hover:border-red-400 dark:hover:border-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 transition-all">
+            <span data-projects-more-label data-i18n="projetos.carregarMais">Carregar mais</span>
+            <svg data-projects-more-icon class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
         </div>
+</div>
         
         
       </div>

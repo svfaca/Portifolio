@@ -621,32 +621,71 @@ initProfileToggle() {
 }
 
 initMobileProjectsLoadMore() {
-  const loadMoreBtn = document.getElementById('load-more-projects-btn');
-  const hiddenCards = document.querySelectorAll('article[data-project-card].hidden');
-
-  if (!loadMoreBtn || !hiddenCards.length) {
+  const btn = document.getElementById('projects-more-btn');
+  const extras = Array.from(document.querySelectorAll('#projects-grid [data-extra-project]'));
+  if (!btn || !extras.length) {
     return;
   }
 
-  loadMoreBtn.addEventListener('click', () => {
-    // Revelar projetos com animação
-    hiddenCards.forEach((card, index) => {
-      setTimeout(() => {
-        card.classList.remove('hidden');
-        card.classList.add('flex');
-      }, index * 100); // Pequeno delay entre revelações
+  const label = btn.querySelector('[data-projects-more-label]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let expanded = false;
+
+  const text = (key, fallback) => {
+    const lang = window.currentLang === 'en' ? 'en' : 'pt';
+    return (window.translations && window.translations[lang] && window.translations[lang][key]) || fallback;
+  };
+
+  const updateButton = () => {
+    const key = expanded ? 'projetos.mostrarMenos' : 'projetos.carregarMais';
+    if (label) {
+      label.setAttribute('data-i18n', key);
+      label.textContent = text(key, expanded ? 'Mostrar menos' : 'Carregar mais');
+    }
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.classList.toggle('is-expanded', expanded);
+  };
+
+  const reveal = (card, delay) => {
+    card.classList.remove('project-extra-leaving');
+    card.classList.add('flex');
+    if (reduceMotion) return;
+    card.classList.add('project-extra-entering');
+    card.style.setProperty('--extra-delay', `${delay}ms`);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => card.classList.remove('project-extra-entering'));
     });
+  };
 
-    // Esconder botão com fade out
-    loadMoreBtn.style.opacity = '1';
-    loadMoreBtn.style.transition = 'opacity 0.3s ease';
-    loadMoreBtn.style.opacity = '0';
-    loadMoreBtn.style.pointerEvents = 'none';
+  const hide = (card) => {
+    if (reduceMotion) {
+      card.classList.remove('flex');
+      return;
+    }
+    card.classList.add('project-extra-leaving');
+    window.setTimeout(() => {
+      if (!expanded) {
+        card.classList.remove('flex', 'project-extra-leaving');
+      }
+    }, 280);
+  };
 
-    setTimeout(() => {
-      loadMoreBtn.style.display = 'none';
-    }, 300);
+  btn.addEventListener('click', () => {
+    expanded = !expanded;
+    if (expanded) {
+      extras.forEach((card, i) => reveal(card, i * 110));
+    } else {
+      extras.forEach((card) => hide(card));
+      const grid = document.getElementById('projects-grid');
+      if (grid) {
+        const top = grid.getBoundingClientRect().top + window.scrollY - 90;
+        if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+    updateButton();
   });
+
+  updateButton();
 }
 }
 
