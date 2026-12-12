@@ -1286,8 +1286,9 @@ body:not(.dark) .fog-layer-2 {
   }
 }
 
-/* Desktop: personagem dentro de um "ovo" (arredondado em cima, fechando
-   embaixo) com fade suave nas bordas, que disfarça o braço cortado do aceno.
+/* Desktop: fade suave apenas nas laterais inferiores (cantos de baixo à
+   esquerda e à direita), que disfarça o antebraço cortado do aceno e os
+   cotovelos. O centro de baixo (tronco) fica totalmente visível até o fim.
    Sem cartão/retângulo. Mobile mantém o fade lateral/inferior acima. */
 .hero-character-card {
   display: none;
