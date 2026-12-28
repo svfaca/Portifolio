@@ -1,0 +1,12 @@
+[
+  { "tool": "get_profile", "args": {}, "expect": "results" },
+  { "tool": "list_projects", "args": {}, "expect": "results" },
+  { "tool": "list_projects", "args": { "query": "no-such-project" }, "expect": "empty" },
+  { "tool": "get_project", "args": { "slug": "atenaai" }, "expect": "results" },
+  { "tool": "get_project", "args": { "slug": "missing" }, "expect": "error" },
+  { "tool": "get_experience", "args": { "company": "Monest" }, "expect": "results" },
+  { "tool": "get_experience", "args": { "company": "Acme" }, "expect": "empty" },
+  { "tool": "get_skills", "args": { "category": "ai-and-agents" }, "expect": "results" },
+  { "tool": "get_education", "args": {}, "expect": "results" },
+  { "tool": "get_contact", "args": {}, "expect": "results" }
+]

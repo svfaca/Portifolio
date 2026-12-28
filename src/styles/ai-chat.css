@@ -1,0 +1,30 @@
+/* Portfolio tokens for the AI Connect chat and connect window. */
+:root {
+  --aic-font: 'Space Grotesk', sans-serif;
+  --aic-ink: #1f2937;
+  --aic-muted: #6b7280;
+  --aic-surface: #ffffff;
+  --aic-ground: #f8fafc;
+  --aic-border: #e5e7eb;
+  --aic-accent: #dc2626;
+  --aic-accent-ink: #ffffff;
+  --aic-focus: #b91c1c;
+  --aic-field-edge: #9ca3af;
+  --aic-radius: 20px;
+}
+
+html.dark {
+  --aic-ink: #f3f4f6;
+  --aic-muted: #9ca3af;
+  --aic-surface: #0f172a;
+  --aic-ground: #020617;
+  --aic-border: #1e293b;
+  --aic-accent: #f87171;
+  --aic-accent-ink: #111827;
+  --aic-focus: #fca5a5;
+  --aic-field-edge: #64748b;
+}
+
+aiconnect-chat:not(:defined) {
+  display: none;
+}

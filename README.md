@@ -114,12 +114,56 @@ O portfólio suporta português e inglês com tradução automática baseado no 
 7. **Contato** - Informações de contato
 8. **Footer** - Rodapé com créditos
 
+## AI Connect chat
+
+The portfolio has a popup chat that answers questions about Sávio's published experience, projects, skills, education and contact links. Inference runs on the visitor's own AI account through TensorPass AI Connect (AI Wallet, or OpenRouter sign-in). The site does not hold a paid LLM API key and does not pay for tokens.
+
+The chat reads tools from a read-only MCP server at `/api/mcp`. The tools return only facts already on this site or in the public resume. They never return a phone number or a street address. His title at Monest is Prompt Engineer.
+
+AI Connect's guards stay on: salted envelopes, the question guard and the answer guard. The system prompt tells the model to use tool results only, answer in the visitor's language, and refuse off-topic questions.
+
+A TensorPass site key is optional. Paste a public `tpk_` key into `src/config/ai-connect.js` if you want free answers, Sign in with TensorPass, Explore and the Claude/ChatGPT connector. The chat still works without a key. Do not put a provider API key in this repository.
+
+### Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The same process serves the pages and `/api/mcp`. AI Wallet works on `localhost`. A visitor without the wallet can sign in with OpenRouter.
+
+```bash
+npm test
+npm run typecheck
+npm run build
+```
+
+### Check the MCP server and run the pentest
+
+Download the official skill scripts, start the local server, then:
+
+```bash
+# Design review and sample calls
+node mcp-check.mjs --url http://localhost:5173/api/mcp --calls tests/mcp-calls.json
+
+# Guards and MCP checks with no model
+node pentest.mjs --unit --policy src/config/chat-policy.js
+node pentest.mjs --mcp http://localhost:5173/api/mcp --policy src/mcp/serverPolicy.mjs
+
+# Whole chat against a real model you control
+PENTEST_BASE_URL=https://api.openai.com/v1 PENTEST_API_KEY=... PENTEST_MODEL=gpt-4.1-mini \
+  node pentest.mjs --model --mcp http://localhost:5173/api/mcp --policy src/config/chat-policy.js
+```
+
+The skill files live in [tensorpass/aiconnect](https://github.com/tensorpass/aiconnect/tree/main/integrations/claude-code/skills). `npx skills add tensorpass/aiconnect` installs them. The model run uses your own key; the site itself never needs one.
+
 ## 📦 Scripts npm
 
-- `npm start` — inicia servidor local na porta 8000
-- `npm run dev` — inicia servidor local na porta 3000
-- `npm run build` — placeholder
-- `npm test` — placeholder
+- `npm start` — static files only, port 8000 (no MCP route)
+- `npm run dev` — pages and `/api/mcp` on port 5173
+- `npm run build` — Vite production build
+- `npm test` — MCP tool and endpoint tests
 
 ## ⚠️ Observações
 
