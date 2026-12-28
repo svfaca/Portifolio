@@ -1,5 +1,7 @@
 # 🚀 Portfólio de Sávio Emmanuel
 
+![Views](https://visitor-badge.laobi.icu/badge?page_id=svfaca.Portifolio&left_text=Views)
+
 Portfólio profissional moderno e responsivo desenvolvido com HTML, CSS, JavaScript e Tailwind CSS.
 
 ## 📋 Estrutura do Projeto
