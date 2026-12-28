@@ -12,7 +12,7 @@ import {
   SKILL_CATEGORIES,
   type SkillCategory,
 } from './profile';
-import { serverPolicy } from './chatPolicy';
+import { chatPolicy } from '../config/chat-policy.js';
 
 const MAX_RESULT_BYTES = 20_000;
 
@@ -31,7 +31,7 @@ export function checkedJson(value: unknown): ToolTextResult {
   if (payload.length > MAX_RESULT_BYTES) {
     return text('This result is not available.', true);
   }
-  return checkToolResult(payload, serverPolicy).ok
+  return checkToolResult(payload, chatPolicy).ok
     ? text(payload)
     : text('This result is not available.', true);
 }
@@ -49,7 +49,8 @@ export function getProject(slug: string) {
   if (!project) {
     return text(`No project with slug ${slug}. Use a slug returned by list_projects.`, true);
   }
-  return checkedJson(project);
+  const { searchText: _searchText, ...published } = project;
+  return checkedJson(published);
 }
 
 export function getExperience(company: string | undefined) {

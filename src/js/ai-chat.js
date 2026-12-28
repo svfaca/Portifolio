@@ -66,7 +66,9 @@ function guardsAttribute() {
     questionPatterns: chatPolicy.questionPatterns,
     visibleTools: chatPolicy.visibleTools,
     maxInputLength: chatPolicy.maxInputLength,
-    safeAnswer: chatPolicy.safeAnswer,
+    safeAnswer: pageLanguage() === 'pt'
+      ? 'Posso ajudar com perguntas sobre a experiência, os projetos, as skills, a formação e os contatos públicos do Sávio Emmanuel.'
+      : chatPolicy.safeAnswer,
   });
 }
 

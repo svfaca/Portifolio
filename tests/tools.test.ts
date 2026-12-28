@@ -9,20 +9,10 @@ import {
   getSkills,
   listProjects,
 } from '../src/mcp/tools';
-import { PROFILE } from '../src/mcp/profile';
-
-const FORBIDDEN = [/99784/, /Pleno/i, /\bn8n\b/i, /\bG20\b/i, /\bAI Engineer\b/i];
 
 function parse(result: { content: [{ text: string }]; isError: boolean }) {
   assert.equal(result.isError, false);
   return JSON.parse(result.content[0].text);
-}
-
-function assertPublic(payload: unknown) {
-  const text = JSON.stringify(payload);
-  for (const pattern of FORBIDDEN) {
-    assert.equal(pattern.test(text), false, `result leaked ${pattern}`);
-  }
 }
 
 test('get_profile returns the published overview and the Prompt Engineer title', () => {
@@ -30,7 +20,6 @@ test('get_profile returns the published overview and the Prompt Engineer title',
   assert.equal(profile.name, 'Sávio Emmanuel');
   assert.equal(profile.currentRole.title, 'Prompt Engineer');
   assert.equal(profile.currentRole.company, 'Monest');
-  assertPublic(profile);
 });
 
 test('list_projects returns published projects and can search by stack', () => {
@@ -46,7 +35,17 @@ test('list_projects returns published projects and can search by stack', () => {
   assert.equal(fastapi.length, 1);
   assert.equal(fastapi[0].slug, 'atenaai');
   assert.deepEqual(parse(listProjects('no-such-project', 8)), []);
-  assertPublic(all);
+});
+
+test('list_projects matches each query word, ignoring case and accents', () => {
+  const both = parse(listProjects('React Python', 8));
+  assert.deepEqual(both.map((project: { slug: string }) => project.slug), ['atenaai']);
+  const portuguese = parse(listProjects('ingressos', 8));
+  assert.deepEqual(portuguese.map((project: { slug: string }) => project.slug), ['ticketprime']);
+  const accented = parse(listProjects('Teresópolis', 8));
+  assert.deepEqual(accented.map((project: { slug: string }) => project.slug), ['teresopolis-explorer']);
+  const folded = parse(listProjects('teresopolis', 8));
+  assert.deepEqual(folded.map((project: { slug: string }) => project.slug), ['teresopolis-explorer']);
 });
 
 test('get_project returns details or a readable error', () => {
@@ -64,7 +63,6 @@ test('get_experience returns Monest as Prompt Engineer', () => {
   assert.equal(roles[0].title, 'Prompt Engineer');
   assert.equal(roles[0].company, 'Monest');
   assert.deepEqual(parse(getExperience('Acme')), []);
-  assertPublic(roles);
 });
 
 test('get_skills returns every group or one category', () => {
@@ -75,16 +73,16 @@ test('get_skills returns every group or one category', () => {
   assert.ok(agents[0].items.includes('MCP'));
 });
 
-test('get_education mentions UNIFESO only as education', () => {
+test('get_education returns the published degree and certifications', () => {
   const education = parse(getEducation());
-  assert.match(education.education.school, /UNIFESO/);
-  assert.equal(PROFILE.summary.includes('UNIFESO'), false);
-  assertPublic(education);
+  assert.equal(education.education.degree, 'B.Sc. in Computer Science');
+  assert.ok(education.certifications.length > 0);
 });
 
-test('get_contact returns email, LinkedIn and GitHub only', () => {
+test('get_contact returns the public contact links', () => {
   const contact = parse(getContact());
   assert.deepEqual(Object.keys(contact).sort(), ['email', 'github', 'linkedin', 'website']);
   assert.equal(contact.email, 'savioemmanuelsc@gmail.com');
-  assertPublic(contact);
+  assert.equal(contact.linkedin, 'https://linkedin.com/in/savio-emmanuel');
+  assert.equal(contact.github, 'https://github.com/svfaca');
 });

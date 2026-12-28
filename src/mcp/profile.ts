@@ -1,7 +1,6 @@
 /**
  * Public facts the chat may use. Every field is taken from the published
- * portfolio or from Sávio's English resume. Phone numbers, street addresses,
- * seniority labels, and unpublished work are omitted on purpose.
+ * portfolio or from Sávio's English resume.
  */
 
 export const CONTACT = {
@@ -70,6 +69,7 @@ export const PROJECTS = [
     url: 'https://atenaai.savioemmanuel.com.br',
     page: 'https://savioemmanuel.com.br/AtenaAI/',
     github: 'https://github.com/svfaca/AtenaAi',
+    searchText: 'plataforma educacional mentoria aluno streaming sala memoria relatorios',
   },
   {
     slug: 'teresopolis-explorer',
@@ -86,6 +86,7 @@ export const PROJECTS = [
     stack: ['Three.js', 'Cesium ion', 'Google Photorealistic 3D Tiles', 'Copernicus GLO-30', 'IBGE', 'OpenStreetMap'],
     url: 'https://svfaca.github.io/teresopolis-explorer/',
     github: 'https://github.com/svfaca/teresopolis-explorer',
+    searchText: 'exploracao mapa pontos turisticos terreno predios vias celular',
   },
   {
     slug: 'projectmatch',
@@ -102,6 +103,7 @@ export const PROJECTS = [
     stack: ['Expo', 'React Native', 'Firebase', 'Firestore Rules'],
     url: 'https://github.com/svfaca/projectmatch',
     github: 'https://github.com/svfaca/projectmatch',
+    searchText: 'aplicativo criadores desenvolvedores projetos login',
   },
   {
     slug: 'ticketprime',
@@ -118,6 +120,7 @@ export const PROJECTS = [
     stack: ['ASP.NET Core', 'PostgreSQL', 'JWT', 'JavaScript'],
     url: 'https://ticketprime.vercel.app',
     github: 'https://github.com/svfaca/DevsMentais-TicketPrime',
+    searchText: 'plataforma ingressos eventos musicais cinema viagens',
   },
 ] as const;
 
@@ -214,21 +217,32 @@ export function projectBySlug(slug: string) {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
+export function foldSearchText(value: string) {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+}
+
+export function searchWords(query: string) {
+  return foldSearchText(query).split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+function projectHaystack(project: (typeof PROJECTS)[number]) {
+  return foldSearchText([
+    project.slug,
+    project.name,
+    project.summary,
+    project.status,
+    project.searchText,
+    ...project.stack,
+    ...project.highlights,
+  ].join(' '));
+}
+
 export function searchProjects(query: string | undefined, limit: number) {
-  const needle = query?.trim().toLowerCase() ?? '';
-  const matches = needle
+  const words = query ? searchWords(query) : [];
+  const matches = words.length
     ? PROJECTS.filter((project) => {
-        const haystack = [
-          project.slug,
-          project.name,
-          project.summary,
-          project.status,
-          ...project.stack,
-          ...project.highlights,
-        ]
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(needle);
+        const haystack = projectHaystack(project);
+        return words.every((word) => haystack.includes(word));
       })
     : [...PROJECTS];
   return matches.slice(0, limit).map((project) => ({

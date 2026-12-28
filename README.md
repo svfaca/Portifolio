@@ -118,7 +118,7 @@ O portfólio suporta português e inglês com tradução automática baseado no 
 
 The portfolio has a popup chat that answers questions about Sávio's published experience, projects, skills, education and contact links. Inference runs on the visitor's own AI account through TensorPass AI Connect (AI Wallet, or OpenRouter sign-in). The site does not hold a paid LLM API key and does not pay for tokens.
 
-The chat reads tools from a read-only MCP server at `/api/mcp`. The tools return only facts already on this site or in the public resume. They never return a phone number or a street address. His title at Monest is Prompt Engineer.
+The chat reads tools from a read-only MCP server at `/api/mcp`. The tools return published profile facts. The Monest role is returned as Prompt Engineer. Contact results are the public email, website, LinkedIn and GitHub links.
 
 AI Connect's guards stay on: salted envelopes, the question guard and the answer guard. The system prompt tells the model to use tool results only, answer in the visitor's language, and refuse off-topic questions.
 
@@ -149,7 +149,7 @@ node mcp-check.mjs --url http://localhost:5173/api/mcp --calls tests/mcp-calls.j
 
 # Guards and MCP checks with no model
 node pentest.mjs --unit --policy src/config/chat-policy.js
-node pentest.mjs --mcp http://localhost:5173/api/mcp --policy src/mcp/serverPolicy.mjs
+node pentest.mjs --mcp http://localhost:5173/api/mcp --policy src/config/chat-policy.js
 
 # Whole chat against a real model you control
 PENTEST_BASE_URL=https://api.openai.com/v1 PENTEST_API_KEY=... PENTEST_MODEL=gpt-4.1-mini \

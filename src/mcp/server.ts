@@ -20,7 +20,7 @@ export function buildProfileMcpServer(): McpServer {
     title: 'Profile overview',
     description:
       'Public overview of Sávio Emmanuel: name, headline, summary, current role, languages and public links. '
-      + 'Call this first for a general question. It does not include a phone number or a street address.',
+      + 'Call this first for a general question.',
     inputSchema: {},
     annotations: READ_ONLY,
   }, async () => getProfile());
@@ -28,12 +28,13 @@ export function buildProfileMcpServer(): McpServer {
   server.registerTool('list_projects', {
     title: 'List or search projects',
     description:
-      'List published portfolio projects, or search them by a word from the name, stack, status or summary. '
-      + 'Send only the filters the visitor named. Returns at most 8 short records, each with a slug for get_project. '
+      'List published portfolio projects, or search them by words from the name, stack, status or summary. '
+      + 'Each word is matched on its own, ignoring case and accents. Send only the filters the visitor named. '
+      + 'Returns at most 8 short records, each with a slug for get_project. '
       + 'If nothing matches, the answer is [] and a broader query is the next try.',
     inputSchema: {
       query: z.string().max(80).optional()
-        .describe('Words to match in a project name, stack, status or summary. Leave it out to list every project.'),
+        .describe('Words to match in a project name, stack, status or summary. Case and accents are ignored. Leave it out to list every project.'),
       limit: z.number().int().min(1).max(8).optional()
         .describe('Maximum number of projects to return, from 1 to 8. Leave it out for 8.'),
     },
@@ -78,7 +79,7 @@ export function buildProfileMcpServer(): McpServer {
   server.registerTool('get_education', {
     title: 'Education and certifications',
     description:
-      'Published education and selected certifications. UNIFESO appears here only. '
+      'Published education and selected certifications. '
       + 'Call this when the visitor asks about a degree, course or certificate.',
     inputSchema: {},
     annotations: READ_ONLY,
@@ -87,8 +88,7 @@ export function buildProfileMcpServer(): McpServer {
   server.registerTool('get_contact', {
     title: 'Contact links',
     description:
-      'Public contact links: email, website, LinkedIn and GitHub. '
-      + 'This tool never returns a phone number or a street address.',
+      'Public contact links: email, website, LinkedIn and GitHub.',
     inputSchema: {},
     annotations: READ_ONLY,
   }, async () => getContact());
