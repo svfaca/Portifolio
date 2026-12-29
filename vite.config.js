@@ -12,7 +12,8 @@ export default defineConfig({
         main: path.resolve(__dirname, 'index.html'),
         atenaai: path.resolve(__dirname, 'AtenaAI/index.html'),
         mainEn: path.resolve(__dirname, 'en/index.html'),
-        atenaaiEn: path.resolve(__dirname, 'en/AtenaAI/index.html')
+        atenaaiEn: path.resolve(__dirname, 'en/AtenaAI/index.html'),
+        callback: path.resolve(__dirname, 'aiconnect/callback.html')
       },
       output: {
         assetFileNames: 'assets/[name]-[hash][extname]'
