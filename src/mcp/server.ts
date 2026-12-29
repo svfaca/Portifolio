@@ -9,7 +9,7 @@ import {
   getSkills,
   listProjects,
   SKILL_CATEGORIES,
-} from './tools';
+} from './tools.js';
 
 const READ_ONLY = { readOnlyHint: true, openWorldHint: false, idempotentHint: true };
 

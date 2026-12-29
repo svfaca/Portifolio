@@ -11,7 +11,7 @@ import {
   skillsFor,
   SKILL_CATEGORIES,
   type SkillCategory,
-} from './profile';
+} from './profile.js';
 import { chatPolicy } from '../config/chat-policy.js';
 
 const MAX_RESULT_BYTES = 20_000;

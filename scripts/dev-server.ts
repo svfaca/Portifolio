@@ -7,8 +7,8 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleMcpRequest } from '../src/mcp/handler';
-import { handleAiCatalog, handleServerCard } from '../src/mcp/discovery';
+import { handleMcpRequest } from '../src/mcp/handler.js';
+import { handleAiCatalog, handleServerCard } from '../src/mcp/discovery.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PORT = Number(process.env.PORT ?? 5173);

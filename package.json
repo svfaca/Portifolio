@@ -11,6 +11,7 @@
     "build": "vite build && node scripts/copy-build-extras.mjs",
     "preview": "vite preview --port 5000",
     "test": "tsx --test tests/*.test.ts",
+    "test:vercel-fn": "node scripts/check-vercel-function.mjs",
     "typecheck": "tsc --noEmit",
     "vendor:aiconnect": "node scripts/copy-aiconnect.mjs",
     "postinstall": "node scripts/copy-aiconnect.mjs"

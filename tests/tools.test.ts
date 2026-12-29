@@ -8,7 +8,7 @@ import {
   getProject,
   getSkills,
   listProjects,
-} from '../src/mcp/tools';
+} from '../src/mcp/tools.js';
 
 function parse(result: { content: [{ text: string }]; isError: boolean }) {
   assert.equal(result.isError, false);

@@ -1,4 +1,4 @@
-import { handleMcpRequest } from '../src/mcp/handler';
+import { handleMcpRequest } from '../src/mcp/handler.js';
 
 export const config = {
   runtime: 'nodejs',

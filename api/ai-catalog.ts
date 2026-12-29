@@ -1,4 +1,4 @@
-import { handleAiCatalog } from '../src/mcp/discovery';
+import { handleAiCatalog } from '../src/mcp/discovery.js';
 
 export const config = {
   runtime: 'nodejs',

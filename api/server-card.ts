@@ -1,4 +1,4 @@
-import { handleServerCard } from '../src/mcp/discovery';
+import { handleServerCard } from '../src/mcp/discovery.js';
 
 export const config = {
   runtime: 'nodejs',

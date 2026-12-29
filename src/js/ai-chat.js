@@ -8,13 +8,11 @@ const MCP_PATH = '/api/mcp';
 const COPY = {
   pt: {
     heading: 'Pergunte sobre o Sávio',
-    intro: 'Pergunte sobre experiência, projetos e skills. As respostas usam só o perfil publicado.',
+    intro: 'Pergunte sobre experiência, projetos e skills.',
     placeholder: 'Pergunte sobre o Sávio',
     launcher: 'Perguntar',
     suggestions: [
       'O que o Sávio faz na Monest?',
-      'Quais projetos ele construiu?',
-      'Como posso entrar em contato?',
     ],
     toolLabels: {
       get_profile: 'Lendo o perfil',
@@ -28,13 +26,11 @@ const COPY = {
   },
   en: {
     heading: 'Ask about Sávio',
-    intro: 'Ask about experience, projects and skills. Answers use only the published profile.',
+    intro: 'Ask about experience, projects and skills.',
     placeholder: 'Ask about Sávio',
     launcher: 'Ask',
     suggestions: [
       'What does Sávio do at Monest?',
-      'Which projects has he built?',
-      'How can I contact him?',
     ],
     toolLabels: {
       get_profile: 'Reading the profile',

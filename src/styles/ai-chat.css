@@ -11,6 +11,15 @@
   --aic-focus: #b91c1c;
   --aic-field-edge: #9ca3af;
   --aic-radius: 20px;
+  --aic-popup-width: 440px;
+  --aic-popup-height: min(640px, calc(100dvh - 7rem));
+}
+
+@media (max-width: 640px) {
+  :root {
+    --aic-popup-width: 100vw;
+    --aic-popup-height: 100dvh;
+  }
 }
 
 html.dark {

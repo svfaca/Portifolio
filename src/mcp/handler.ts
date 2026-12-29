@@ -1,7 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { rejectForeignOrigin, withCors } from './cors';
-import { createRateLimit, tooManyRequests, visitorAddress } from './rateLimit';
-import { buildProfileMcpServer } from './server';
+import { rejectForeignOrigin, withCors } from './cors.js';
+import { createRateLimit, tooManyRequests, visitorAddress } from './rateLimit.js';
+import { buildProfileMcpServer } from './server.js';
 
 const MAX_BODY_BYTES = 16_384;
 const rateLimit = createRateLimit({ limit: 60, windowMs: 60_000 });

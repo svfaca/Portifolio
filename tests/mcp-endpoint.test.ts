@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { McpToolSource } from '@tensorpass/aiconnect';
-import { handleMcpRequest } from '../src/mcp/handler';
-import { handleAiCatalog, handleServerCard } from '../src/mcp/discovery';
+import { handleMcpRequest } from '../src/mcp/handler.js';
+import { handleAiCatalog, handleServerCard } from '../src/mcp/discovery.js';
 
 const MCP_URL = 'http://localhost:5173/api/mcp';
 let nextId = 1;
